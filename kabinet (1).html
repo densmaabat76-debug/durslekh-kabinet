@@ -1,0 +1,822 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Дүрслэх урлагийн кабинет</title>
+<meta name="claude:search" content="Бага ангийн дүрслэх урлагийн кабинетийн цахим хэрэглэгдэхүүний сан. Материал бүрт хэвлэх PDF загвар, видео хайлт, эргүүлж харах 3D загвар (STL татах) бий. Харилцах өнгөний хүрд, өнгөний хүснэгт, геометр биет, натюрморт, монгол хээ угалзын загвар, зурах алхамт карт, рубрик, даалгаврын сан, сурагчдын бүтээлийн цомог, цахим материалын жагсаалт багтсан. Цэнхэр, шар, улаан өнгөтэй, зурагтай сургалтын вэб хуудас.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131c);--ink:light-dark(#151826,#eef0f7);--mute:light-dark(#545a6e,#a9afc2);--line:light-dark(#dfe2ea,#2a3042);--card:light-dark(#f4f6fb,#181c28);--blue:#1e63c6;--blue2:light-dark(#e7effc,#14234a);--yel:#ffc928;--red:#e4202a;--grn:#2e9d48}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Nunito,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.08;margin:0 0 .4em}h2{font-size:clamp(28px,4vw,42px)}h3{font-size:19px;line-height:1.25}
+p{margin:.3em 0 .8em;max-width:70ch}
+.band{padding-block:clamp(28px,4vw,60px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+.lead{color:var(--mute);margin-bottom:1.2em}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font-weight:800}
+button[aria-pressed=true],button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+input,select{min-height:44px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{display:inline-block;font-size:13px;font-weight:800;padding:2px 10px;border-radius:999px;background:var(--blue2);color:light-dark(#1a3f86,#b9cdf5)}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.box{background:var(--card);border-radius:20px;padding:18px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:10px;border-bottom:1px solid var(--line);vertical-align:top}th{font-size:14px;color:var(--mute)}
+.note{font-size:14px;color:var(--mute)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style>
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 20px}
+.tools b{font-size:14px;margin-right:2px}
+.tools .pdf{background:var(--red);color:#fff;border-color:var(--red);min-height:40px;padding:6px 14px;font-size:14px}
+.tools a{display:inline-flex;align-items:center;min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);color:var(--ink);text-decoration:none;font-weight:800;font-size:14px;background:var(--bg)}
+.tools a.v3{background:var(--yel);color:#151826;border-color:var(--yel)}
+.tools .sv a{border-color:var(--grn)}
+.top .tools a{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.top .tools a.v3{background:var(--yel);color:#151826}
+.tools .msg{font-size:13px;color:var(--mute)}.top .tools .msg{color:#dbe6fb}
+#d3{background:#151826;color:#fff}
+#d3 .lead{color:#c7cbe0}
+.d3w{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:20px;align-items:start}
+#d3c{width:100%;aspect-ratio:4/3;border-radius:20px;overflow:hidden;background:#e9edf5;touch-action:none;cursor:grab;position:relative}
+#d3c canvas{display:block;width:100%!important;height:100%!important}
+#d3c .ld{position:absolute;inset:0;display:grid;place-items:center;color:#151826;font-weight:800}
+#d3 button{background:transparent;color:#fff;border-color:rgba(255,255,255,.35)}
+#d3 button[aria-pressed=true]{background:var(--yel);color:#151826;border-color:var(--yel)}
+#d3 label{font-weight:800;display:block;margin-top:12px}
+#d3 input[type=range]{padding:0;border:0;min-height:36px;accent-color:var(--yel)}
+@media(max-width:820px){.d3w{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--blue);color:#fff}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,56px);color:#fff}
+.hero p{color:#dbe6fb;font-size:18px}
+.wheelwrap{background:#fff;border-radius:28px;padding:clamp(10px,2vw,22px);box-shadow:0 18px 0 rgba(0,0,0,.14)}
+#wheel{width:100%;height:auto;display:block}
+#wheel .seg{cursor:pointer;transition:opacity .2s}
+#wheel .seg.dim{opacity:.18}
+.modes{margin-top:14px}
+.modes button{background:transparent;color:#fff;border-color:rgba(255,255,255,.5)}
+.modes button[aria-pressed=true]{background:var(--yel);color:#151826;border-color:var(--yel)}
+.info{margin-top:16px;background:rgba(255,255,255,.12);border-radius:18px;padding:14px 16px;min-height:96px}
+.info b{font-size:20px}
+nav.scroll{display:flex;gap:6px;padding:10px max(5vw,16px);background:var(--bg);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:800;font-size:15px;padding:8px 12px;border-radius:999px}
+nav a:hover{background:var(--card)}
+@media(max-width:820px){.hero{grid-template-columns:1fr}}
+</style>
+<header class="top band" id="ongo">
+ <div class="in hero">
+  <div>
+   <span class="tag" style="background:var(--yel);color:#151826">Орхонтуул ЕБС · Бага анги</span>
+   <h1 style="margin-top:12px">Дүрслэх урлагийн кабинет</h1>
+   <p>Өнгө, хэлбэр, хээ угалз, зурах арга, үнэлгээ, даалгаврын сан — 1–5 дугаар ангийн сурах бичигтэй уялдсан хэрэглэгдэхүүн нэг дор.</p>
+   <h3 style="color:#fff;margin-top:18px">1. Өнгөний хүрд</h3>
+   <p style="margin:0">Өнгө дээр дарж нэр, төрөл, эсрэг өнгө, хэрхэн холихыг харна.</p>
+   <div class="row modes" id="modes">
+    <button aria-pressed="true" data-m="all">Бүгд</button>
+    <button aria-pressed="false" data-m="prim">Үндсэн ба үүсмэл · 2-р</button>
+    <button aria-pressed="false" data-m="warm">Дулаан, хүйтэн · 3-р</button>
+    <button aria-pressed="false" data-m="comp">Эсрэг өнгө · 4-р</button>
+   </div>
+   <div class="info" id="info" aria-live="polite"></div>
+   <div class="tools" data-m="ongo" style="margin-top:14px"></div>
+  </div>
+  <div class="wheelwrap"><svg id="wheel" viewBox="0 0 400 400" role="img" aria-label="12 өнгөтэй өнгөний хүрд"></svg></div>
+ </div>
+</header>
+
+<nav class="scroll" aria-label="Хэсгүүд">
+ <a href="#ongo">Өнгөний хүрд</a><a href="#husnegt">Өнгөний хүснэгт</a><a href="#biet">Геометр биет</a><a href="#d3">3D загвар</a><a href="#natyurmort">Натюрморт</a><a href="#hee">Хээ угалз</a><a href="#zuraach">Зураачид</a><a href="#kart">Алхамт карт</a><a href="#tsomog">Шилдэг бүтээл</a><a href="#rubrik">Рубрик</a><a href="#daalgavar">Даалгаврын сан</a><a href="#tsahim">Цахим материал</a>
+</nav>
+
+<style>
+.mix{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.eq{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-weight:800}
+.dot{width:54px;height:54px;border-radius:50%;border:2px solid var(--line);flex:none}
+.strip{display:flex;border-radius:14px;overflow:hidden;border:2px solid var(--line)}
+.strip div{flex:1;height:54px;display:flex;align-items:flex-end;justify-content:center;font-size:12px;font-weight:800;padding-bottom:4px}
+.mn7{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.mn7 div{border-radius:14px;padding:46px 10px 10px;color:#fff;font-weight:800;line-height:1.2}
+.mn7 small{display:block;font-weight:600;opacity:.9}
+</style>
+<section class="band" id="husnegt">
+ <div class="in">
+  <h2>2. Өнгөний хүснэгт</h2>
+  <p class="lead">Сурах бичгийн туршилтуудыг нэг хуудсанд: өнгө холих, цагаан нэмж цайруулах, дагнаас, монгол өнгөний уламжлалт нэршил.</p>
+  <div class="tools" data-m="husnegt"></div>
+  <div class="mix">
+   <div class="box"><h3>Үүсмэл өнгө гаргах <span class="tag">2-р анги, х.8</span></h3><div id="mixes"></div></div>
+   <div class="box"><h3>Цагаан нэмж цайруулах <span class="tag">3-р анги, х.8</span></h3><p class="note">0–4 дусал цагаан</p><div id="tints"></div></div>
+   <div class="box"><h3>Дагнаас ба зарц өнгө <span class="tag">3–5-р анги</span></h3><p class="note">Нэг өнгө, гурван зурвас · хар цагааны шатлал</p><div id="dagnaas"></div></div>
+  </div>
+  <div class="box" style="margin-top:16px"><h3>Монгол өнгөний нэршил: эцэг, эх, хүү, зарц <span class="tag">4–5-р анги</span></h3>
+   <p>Сүмбэ-Хамба Ишбалжирын «Цэцгэн эрхи»-д солонгын долоон өнгийг эцэг өнгө, цагааныг эх өнгө, эцэг, эхийг хольж гарсан цайвар өнгийг хүү өнгө, хар цагааны холимог саарлыг зарц өнгө гэжээ.</p>
+   <div class="mn7" id="mn7"></div></div>
+ </div>
+</section>
+
+<style>
+#biet{background:var(--card)}
+.solids{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.solid{background:var(--bg);border-radius:20px;padding:14px}
+.solid svg{width:100%;height:auto;display:block}
+.lbl{font-size:11px;font-weight:800;fill:var(--ink)}
+.lbls{opacity:0;transition:opacity .2s}.showl .lbls{opacity:1}
+.steps{counter-reset:s;padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr))}
+.steps li{background:var(--bg);border-radius:14px;padding:12px 12px 12px 50px;position:relative}
+.steps li::before{counter-increment:s;content:counter(s);position:absolute;left:12px;top:10px;width:28px;height:28px;border-radius:50%;background:var(--blue);color:#fff;font-weight:900;display:grid;place-items:center}
+</style>
+<section class="band" id="biet">
+ <div class="in">
+  <h2>3. Геометр биетийн загвар</h2>
+  <p class="lead">Гэрэл зүүн дээд талаас тусна. Биет бүр гэрэл, хагас сүүдэр, өөрийн сүүдэр, унах сүүдэртэй. <span class="tag">5-р анги, х.11–12</span></p>
+  <div class="tools" data-m="biet"></div>
+  <div class="row" style="margin-bottom:14px"><button id="lblbtn" aria-pressed="false">Гэрэл сүүдрийн нэрийг харуулах</button></div>
+  <div class="solids" id="solids">
+   <div class="solid"><svg viewBox="0 0 200 170" aria-label="Шоо">
+    <ellipse cx="112" cy="150" rx="70" ry="10" fill="#000" opacity=".12"/>
+    <polygon points="50,60 120,60 120,140 50,140" fill="#e9b949"/><polygon points="120,60 150,40 150,120 120,140" fill="#b9861c"/><polygon points="50,60 80,40 150,40 120,60" fill="#ffe08a"/>
+    <g fill="none" stroke="#5a4310" stroke-width="2"><polygon points="50,60 120,60 120,140 50,140"/><polyline points="120,140 150,120 150,40 80,40 50,60"/><line x1="120" y1="60" x2="150" y2="40"/></g>
+    <g class="lbls"><text class="lbl" x="88" y="34">гэрэл</text><text class="lbl" x="58" y="104">хагас сүүдэр</text><text class="lbl" x="152" y="96">сүүдэр</text><text class="lbl" x="150" y="160">унах сүүдэр</text></g>
+   </svg><h3>Шоо, параллелепипед</h3><p class="note">Хайрцаг, шооны тоглоом, номын тавиур</p></div>
+   <div class="solid"><svg viewBox="0 0 200 170" aria-label="Бөмбөрцөг">
+    <defs><radialGradient id="gs" cx=".35" cy=".3" r=".75"><stop offset="0" stop-color="#ffd9d0"/><stop offset=".45" stop-color="#e4505a"/><stop offset="1" stop-color="#7d0f18"/></radialGradient></defs>
+    <ellipse cx="118" cy="150" rx="62" ry="11" fill="#000" opacity=".14"/><circle cx="100" cy="88" r="58" fill="url(#gs)"/>
+    <g class="lbls"><text class="lbl" x="60" y="58">гэрэл</text><text class="lbl" x="112" y="100">хагас сүүдэр</text><text class="lbl" x="124" y="132" fill="#fff">сүүдэр</text><text class="lbl" x="140" y="164">унах сүүдэр</text></g>
+   </svg><h3>Бөмбөрцөг</h3><p class="note">Бөмбөг, алим, глобус</p></div>
+   <div class="solid"><svg viewBox="0 0 200 170" aria-label="Цилиндр">
+    <defs><linearGradient id="gc"><stop offset="0" stop-color="#bfe3c8"/><stop offset=".35" stop-color="#4fb46a"/><stop offset="1" stop-color="#145e2a"/></linearGradient></defs>
+    <ellipse cx="118" cy="146" rx="62" ry="10" fill="#000" opacity=".13"/>
+    <path d="M55 40 V132 A45 12 0 0 0 145 132 V40Z" fill="url(#gc)"/><ellipse cx="100" cy="40" rx="45" ry="12" fill="#d8f0de" stroke="#145e2a" stroke-width="2"/>
+    <path d="M55 40 V132 A45 12 0 0 0 145 132 V40" fill="none" stroke="#145e2a" stroke-width="2"/>
+    <g class="lbls"><text class="lbl" x="80" y="44">гэрэл</text><text class="lbl" x="60" y="90">хагас сүүдэр</text><text class="lbl" x="118" y="118" fill="#fff">сүүдэр</text></g>
+   </svg><h3>Цилиндр</h3><p class="note">Аяга, лааз, харандааны сав</p></div>
+   <div class="solid"><svg viewBox="0 0 200 170" aria-label="Конус">
+    <defs><linearGradient id="gk"><stop offset="0" stop-color="#cde0ff"/><stop offset=".4" stop-color="#3f7de0"/><stop offset="1" stop-color="#132f6e"/></linearGradient></defs>
+    <ellipse cx="120" cy="146" rx="60" ry="10" fill="#000" opacity=".13"/>
+    <path d="M100 18 L148 132 A48 12 0 0 1 52 132Z" fill="url(#gk)" stroke="#132f6e" stroke-width="2"/>
+    <g class="lbls"><text class="lbl" x="58" y="96">гэрэл</text><text class="lbl" x="88" y="120">хагас сүүдэр</text><text class="lbl" x="124" y="100" fill="#fff">сүүдэр</text></g>
+   </svg><h3>Конус</h3><p class="note">Зайрмагны боодол, цаасан малгай</p></div>
+  </div>
+  <h3 style="margin-top:24px">Хэвээр зурах дараалал</h3>
+  <ol class="steps"><li>Зургийн дэвтрээ дөрөв хувааж шугамдана.</li><li>Картон хэвээ байршуулж, тойруулан зурна.</li><li>Ил харагдах ирмэгийг тодруулна.</li><li>Цэглэх аргаар гэрэл, сүүдрийг зааглана.</li></ol>
+ </div>
+</section>
+
+<section class="band" id="d3">
+ <div class="in">
+  <h2 style="color:#fff">3D загвар</h2>
+  <p class="lead">Хулганаар (хуруугаар) чирж эргүүлнэ, дугуйгаар ойртуулна. Гэрлийн чиглэлийг өөрчилж сүүдэр хэрхэн хувирахыг үзүүлнэ. STL файлыг 3D хэвлэгчээр хэвлэж болно.</p>
+  <div class="d3w">
+   <div id="d3c"><div class="ld" id="d3ld">3D загвар ачаалж байна…</div></div>
+   <div>
+    <div class="row" id="d3m"></div>
+    <label for="d3a">Гэрлийн чиглэл</label><input id="d3a" type="range" min="0" max="360" value="135">
+    <label for="d3h">Гэрлийн өндөр</label><input id="d3h" type="range" min="10" max="85" value="45">
+    <div class="row" style="margin-top:14px"><button id="d3w" aria-pressed="false">Утсан хүрээ</button><button id="d3r" aria-pressed="false">Өөрөө эргэх</button></div>
+    <div class="row" style="margin-top:10px"><button id="d3png">Зураг (PNG) татах</button><button id="d3stl">3D хэвлэх (STL) татах</button></div>
+    <p class="note" id="d3msg" style="color:#c7cbe0"></p>
+    <p class="note" style="color:#c7cbe0">Ширээн дээрх бодит биеттэй харьцуулж, гэрэл, хагас сүүдэр, сүүдэр, унах сүүдрийг сурагчдаар олуулна.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+<style>
+.nat{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:24px;align-items:start}
+#nat{width:100%;height:auto;border-radius:20px;background:light-dark(#fdf3df,#2a2418)}
+.frame{display:none}.fr .frame{display:block}
+@media(max-width:760px){.nat{grid-template-columns:1fr}}
+</style>
+<section class="band" id="natyurmort">
+ <div class="in">
+  <h2>4. Натюрмортын биет</h2>
+  <p class="lead">Сав, жимс, даавуунаас бүрдсэн жишиг натюрморт. Самбарт проектороор үзүүлж, ширээн дээр бодит биетээр давтан байрлуулна.</p>
+  <div class="tools" data-m="natyurmort"></div>
+  <div class="nat">
+   <div>
+    <svg id="nat" viewBox="0 0 480 340" role="img" aria-label="Домбо, алим, лийр, даавуутай натюрморт">
+     <path d="M0 210 H480 V340 H0Z" fill="#c9a77a"/>
+     <path d="M30 230 C90 200 150 250 220 226 C280 206 340 250 430 222 L470 340 H10Z" fill="#3d72c4"/>
+     <path d="M80 250 C120 280 110 310 90 340 M250 240 C270 280 300 300 290 340" stroke="#28539b" stroke-width="5" fill="none"/>
+     <ellipse cx="250" cy="250" rx="80" ry="12" fill="#000" opacity=".18"/>
+     <path d="M200 120 C196 100 214 92 214 80 H262 C262 92 280 100 276 120 C300 150 300 220 280 244 H196 C176 220 176 150 200 120Z" fill="#d96b2b"/>
+     <path d="M240 96 C262 110 276 170 268 236 L280 244 C300 220 300 150 276 120 C280 100 262 92 262 80 H250Z" fill="#9c4313"/>
+     <path d="M206 130 C198 160 200 200 210 226" stroke="#ffd2a6" stroke-width="7" fill="none" stroke-linecap="round"/>
+     <rect x="210" y="70" width="56" height="12" rx="6" fill="#7a330d"/>
+     <ellipse cx="150" cy="276" rx="46" ry="8" fill="#000" opacity=".2"/>
+     <circle cx="140" cy="248" r="30" fill="#d4232c"/><path d="M152 222 C176 236 176 266 152 276 C166 262 168 240 152 222Z" fill="#8f1018"/><circle cx="128" cy="238" r="7" fill="#ff9a9a"/><path d="M140 220 V208" stroke="#5b3a1a" stroke-width="4"/>
+     <ellipse cx="358" cy="272" rx="46" ry="8" fill="#000" opacity=".2"/>
+     <path d="M348 192 C336 206 344 222 334 236 C320 256 330 276 352 276 C376 276 384 256 370 236 C360 222 366 204 352 192Z" fill="#c6c22b"/><path d="M356 196 C364 210 362 222 370 236 C384 256 376 276 352 276 C370 266 372 246 360 230 C356 220 360 206 356 196Z" fill="#8c8a14"/><path d="M350 192 L356 178" stroke="#5b3a1a" stroke-width="4"/>
+     <g font-size="15" font-weight="800" fill="#151826">
+      <text x="300" y="70">гол биет — домбо</text><path d="M298 66 L276 98" stroke="#151826" stroke-width="2"/>
+      <text x="40" y="196">туслах биет — алим</text><text x="372" y="172">лийр</text>
+      <text x="20" y="328" fill="#fff">даавууны нугалаас</text><text x="300" y="300">унах сүүдэр</text>
+     </g>
+     <rect class="frame" x="70" y="50" width="350" height="250" fill="none" stroke="#e4202a" stroke-width="5" stroke-dasharray="14 8"/>
+    </svg>
+    <div class="row" style="margin-top:10px"><button id="frbtn" aria-pressed="false">Хүрээгээр харах</button><span class="note">Цаасан хүрээгээр харж зохиомжийн төвийг сонгоно (5-р анги)</span></div>
+   </div>
+   <div>
+    <h3>Анги бүрт анхаарах зүйл</h3>
+    <ol class="steps" style="grid-template-columns:1fr">
+     <li><b>2–3-р анги.</b> Биетийг дугуй, зууван, тэгш өнцөгт хэлбэрт хялбарчилна. Урд байгаа нь доор, ард байгаа нь дээр.</li>
+     <li><b>3–4-р анги.</b> Гол ба туслах биетийг ялгана. Дулаан, эсрэг өнгөөр гол биетийг тодруулна.</li>
+     <li><b>5-р анги.</b> Гэрэл нэг талаас тусна. Гэрэл, хагас сүүдэр, сүүдэр, унах сүүдрийг ялгана.</li>
+    </ol>
+    <h3 style="margin-top:16px">Кабинетэд бэлдэх биет</h3>
+    <p>Домбо, ваар, аяга таваг · алим, лийр, лууван (загвар) · 2–3 өнгийн даавуу · ширээний гэрэл · геометр биетийн иж бүрдэл.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+#hee{background:var(--blue2)}
+.hees{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}
+.hee{background:var(--bg);border-radius:20px;padding:16px}
+.hee svg{width:100%;height:auto;display:block;border-radius:12px}
+.sw{width:44px;height:44px;border-radius:50%;padding:0;border:3px solid var(--line)}
+.sw[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:2px}
+</style>
+<section class="band" id="hee">
+ <div class="in">
+  <h2>5. Монгол хээ угалзын загвар</h2>
+  <p class="lead">Давтамжаар үүсэх хээний хялбарчилсан загварууд. Өнгө, дэвсгэрийг сонгоод самбарт үзүүлж, сурагчид тор шугамтай цаасан дээр дагуулан зурна.</p>
+  <div class="tools" data-m="hee"></div>
+  <div class="row" style="margin-bottom:8px"><b>Хээний өнгө:</b><span class="row" id="hcol"></span></div>
+  <div class="row" style="margin-bottom:18px"><b>Дэвсгэр:</b><span class="row" id="hbg"></span></div>
+  <div class="hees" id="hees"></div>
+  <p class="note" style="margin-top:12px">Хээг сургалтын зорилгоор хялбарчилж зурсан. Уламжлалт хээний нарийн бүтцийг «Монгол үндэсний хээ угалз» номоос үзнэ.</p>
+ </div>
+</section>
+
+<section class="band" id="zuraach">
+ <div class="in">
+  <h2>6. Монгол зураачдын бүтээл</h2>
+  <p class="lead">Сурах бичигт орсон бүтээлүүдийн жагсаалт. Хуулбарыг тухайн хуудаснаас проектороор эсвэл хэвлэмэл цомгоос үзүүлнэ.</p>
+  <div class="tools" data-m="zuraach"></div>
+  <div class="row" style="margin-bottom:12px" id="zgr"></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Зураач</th><th>Бүтээл</th><th>Он, материал</th><th>Сурах бичиг</th></tr></thead><tbody id="ztb"></tbody></table></div>
+  <div class="box" style="margin-top:20px">
+   <h3>Уран зураг унших карт <span class="tag">3–4-р анги</span></h3>
+   <ol class="steps" id="unshih"></ol>
+  </div>
+ </div>
+</section>
+
+<style>
+#kart{background:var(--card)}
+.kpick{margin-bottom:16px}
+.ksteps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:14px}
+.kst{background:var(--bg);border-radius:18px;padding:10px;text-align:center;font-weight:800}
+.kst svg{width:100%;height:auto;display:block;background:light-dark(#fff,#fff);border-radius:12px;border:2px solid var(--line)}
+.kst svg *{stroke:#151826;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.kst svg :not(.f){fill:none}
+.kst svg.o .f{fill:none}
+.kst svg .new *{stroke:#e4202a;stroke-width:3}
+.kst svg .dash{stroke-dasharray:4 4;stroke:#8a90a3}
+.kst .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--yel);color:#151826;margin:8px 6px 0 0}
+</style>
+<section class="band" id="kart">
+ <div class="in">
+  <h2>7. Зурах дарааллын алхамт карт</h2>
+  <p class="lead">Улаан зураас — тухайн алхамд нэмэгдэх хэсэг. Сурах бичгийн арга дээр үндэслэсэн.</p>
+  <div class="tools" data-m="kart"></div>
+  <div class="row kpick" id="kpick"></div>
+  <p id="kmeta" class="note"></p>
+  <div class="ksteps" id="ksteps"></div>
+ </div>
+</section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:16px}
+.work{background:var(--card);border-radius:18px;overflow:hidden}
+.work img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.work div{padding:10px 12px}
+.empty{border:3px dashed var(--line);border-radius:20px;padding:28px;text-align:center;color:var(--mute)}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;align-items:end;background:var(--card);padding:16px;border-radius:20px;margin-bottom:18px}
+form.add label{font-weight:800;font-size:14px}
+.primary{background:var(--blue);color:#fff;border-color:var(--blue)}
+</style>
+<section class="band" id="tsomog">
+ <div class="in">
+  <h2>8. Сурагчдын шилдэг бүтээлийн жишиг цуглуулга</h2>
+  <p class="lead">Бүтээлийн зургийг оруулж, анги, сэдвээр нь ангилна. Жишиг бүтээлийг рубриктэй хамт сурагчдад үзүүлнэ.</p>
+  <div class="tools" data-m="tsomog"></div>
+  <form class="add" id="wform" hidden style="display:none">
+   <div><label for="wfile">Зураг</label><input id="wfile" type="file" accept="image/*" required></div>
+   <div><label for="wname">Сурагч (код эсвэл эхний үсэг)</label><input id="wname" placeholder="Жишээ: 3-р анги, Б.Н." maxlength="40"></div>
+   <div><label for="wgr">Анги</label><select id="wgr"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></div>
+   <div><label for="wtop">Сэдэв</label><input id="wtop" placeholder="Жишээ: Хамар угалз" maxlength="80"></div>
+   <button class="primary" type="submit" id="wbtn">Нэмэх</button>
+  </form>
+  <p class="note" id="wnote">Хүүхдийн бүтэн нэрийг бичихгүй, код эсвэл эхний үсгийг ашиглахыг зөвлөж байна.</p>
+  <div class="row" style="margin-bottom:14px" id="wgrf"></div>
+  <div class="gal" id="gal"><div class="empty">Цуглуулга ачаалж байна…</div></div>
+ </div>
+</section>
+
+<style>
+#rubrik{background:var(--blue2)}
+.rub td{cursor:pointer;font-size:15px;border:1px solid var(--line);background:var(--bg)}
+.rub td.pick{background:var(--yel);color:#151826;font-weight:800}
+.rub th{background:var(--bg);border:1px solid var(--line)}
+.rub td:first-child{cursor:default;font-weight:800;background:var(--card)}
+.score{font-size:40px;font-weight:900}
+</style>
+<section class="band" id="rubrik">
+ <div class="in">
+  <h2>9. Үнэлгээний шалгуур (рубрик)</h2>
+  <p class="lead">Шалгуур бүрээс тохирох түвшний нүдэн дээр дарна. Дүн автоматаар гарч, хуулж авах боломжтой.</p>
+  <div class="tools" data-m="rubrik"></div>
+  <div class="row" style="margin-bottom:14px"><button id="rb0" aria-pressed="true">Зураг, дүрслэл</button><button id="rb1" aria-pressed="false">Технологи, бүтээл</button></div>
+  <div class="scroll"><table class="rub stack" id="rub"></table></div>
+  <div class="row" style="margin-top:16px;gap:16px">
+   <div><span class="score" id="rsc">0</span><span class="note"> / 24</span></div>
+   <div id="rlvl" style="font-weight:800"></div>
+   <input id="rname" placeholder="Сурагчийн код" style="max-width:220px">
+   <button id="rcopy">Дүнг хуулах</button><button id="rclr">Цэвэрлэх</button><span class="note" id="rmsg"></span>
+  </div>
+  <p class="note">21–24: давсан · 15–20: хангасан · 9–14: хөгжиж буй · 6–8: дэмжлэг хэрэгтэй.</p>
+ </div>
+</section>
+
+<style>
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.task{background:var(--card);border-radius:16px;padding:14px;border-left:6px solid var(--c,var(--blue))}
+.task h3{font-size:17px;margin:.3em 0}
+.task p{margin:0;font-size:15px}
+#pickd{margin-bottom:16px}
+#pickd .task{--c:var(--red);background:light-dark(#fff3c8,#3a3112)}
+</style>
+<section class="band" id="daalgavar">
+ <div class="in">
+  <h2>10. Даалгаврын сан</h2>
+  <p class="lead">Сурах бичгийн бүх сэдвийн дадлага ажил анги, нэгжээр. Хайх эсвэл санамсаргүй даалгавар сонгоно.</p>
+  <div class="tools" data-m="daalgavar"></div>
+  <div class="row" style="margin-bottom:12px" id="tgr"></div>
+  <div class="row" style="margin-bottom:16px"><input id="tq" type="search" placeholder="Хайх: хээ, баримал, өнгө…" style="max-width:360px"><button id="trand">Санамсаргүй даалгавар</button><span class="note" id="tcount"></span></div>
+  <div id="pickd"></div>
+  <div class="tasks" id="tasks"></div>
+ </div>
+</section>
+
+<style>
+#tsahim{background:var(--blue);color:#fff}
+#tsahim .lead,#tsahim .note{color:#dbe6fb}
+.lk{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px}
+.lk a,.lk .lc{display:block;background:#fff;color:#151826;border-radius:16px;padding:14px;text-decoration:none}
+.lk a b{color:var(--blue)}
+.chip{background:rgba(255,255,255,.14);color:#fff;border-color:rgba(255,255,255,.4)}
+#tsahim form.add{background:rgba(255,255,255,.12)}
+#tsahim input,#tsahim select{background:#fff;color:#151826}
+</style>
+<section class="band" id="tsahim">
+ <div class="in">
+  <h2 style="color:#fff">11. Цахим хичээл, видео материал</h2>
+  <p class="lead">Албан ёсны сурах бичиг, «Цахим аялал» интерактив хичээл, багшийн нэмсэн видео. Видео нэмэхдээ материалыг сонговол тухайн хэсэгт мөн харагдана.</p>
+  <div class="lk" style="margin-bottom:18px">
+   <a href="https://medle.edu.mn/textbook/1?type=pdf"><b>medle.edu.mn — Сурах бичиг</b><br><span>Боловсролын цахим платформ: сурах бичиг, хичээл, дасгал ажил, багшийн булан.</span></a><a href="https://www.medle.mn"><b>medle.mn — Цахим аялал</b><br><span>Боловсролын яам, НҮБ-ын Хүүхдийн сангийн интерактив хичээлүүд.</span></a>
+  </div>
+  <form class="add" id="lform" hidden>
+   <div><label for="ltitle">Нэр</label><input id="ltitle" required maxlength="80" placeholder="Жишээ: Өнгө холих видео"></div>
+   <div><label for="lurl">Холбоос (https://)</label><input id="lurl" type="url" required placeholder="https://"></div>
+   <div><label for="lgr">Анги</label><select id="lgr"><option value="">Бүгд</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></div>
+   <div><label for="lm">Материал</label><select id="lm"><option value="">Ерөнхий</option><option value="ongo">Өнгөний хүрд</option><option value="husnegt">Өнгөний хүснэгт</option><option value="biet">Геометр биет</option><option value="natyurmort">Натюрморт</option><option value="hee">Хээ угалз</option><option value="zuraach">Зураачид</option><option value="kart">Алхамт карт</option><option value="tsomog">Шилдэг бүтээл</option><option value="rubrik">Рубрик</option><option value="daalgavar">Даалгаврын сан</option></select></div>
+   <button class="primary" type="submit">Холбоос нэмэх</button>
+  </form>
+  <div class="lk" id="links"></div>
+  <h3 style="color:#fff;margin-top:24px">Видео хайх түлхүүр үг</h3>
+  <p class="note">Дарахад хуулагдана. YouTube эсвэл medle.edu.mn дээр хайж, тохирохыг нь дээрх жагсаалтад нэмнэ.</p>
+  <div class="row" id="kw"></div>
+  <p class="note" id="kwmsg"></p>
+ </div>
+</section>
+
+<footer class="band" style="padding-block:24px"><div class="in note"><a href="../" style="color:var(--blue);font-weight:800">← «Унших өрөө» руу буцах</a><br>Орхонтуул ЕБС · Бага ангийн дүрслэх урлагийн кабинет · Сэдэв, хуудасны дугаарыг «Дүрслэх урлаг, технологи II–V» (2023) ба «Дүрслэх урлаг дизайн I» (2026) сурах бичгээс авсан.</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+/* 1. Өнгөний хүрд */
+const W=[['Шар','#ffd400',1],['Шар улбар','#fdb813',3],['Улбар шар','#f7941d',2],['Улаан улбар','#f15a24',3],['Улаан','#e4202a',1],['Улаан ягаан','#c2185b',3],['Ягаан','#7b2d8e',2],['Хөх ягаан','#4b3a9a',3],['Хөх','#1f5fbf',1],['Хөх ногоон','#0e8c8c',3],['Ногоон','#2ba84a',2],['Шар ногоон','#9ccb3b',3]];
+const warm=i=>i<=4?'Дулаан':(i>=6&&i<=10?'Хүйтэн':'Шилжилтийн');
+const kind=['','Үндсэн өнгө','Үүсмэл өнгө','Холимог өнгө'];
+const mixOf=i=>{const d=W[i][2]===2?2:1;return W[(i+12-d)%12][0]+' + '+W[(i+d)%12][0]};
+let mode='all',sel=8;
+const pt=(r,a)=>[200+r*Math.cos(a),200+r*Math.sin(a)];
+function drawWheel(){
+ let s='';
+ W.forEach((c,i)=>{const a0=(i*30-105)*Math.PI/180,a1=((i+1)*30-105)*Math.PI/180,R=190,r=88;
+  const [x0,y0]=pt(R,a0),[x1,y1]=pt(R,a1),[x2,y2]=pt(r,a1),[x3,y3]=pt(r,a0);
+  let dim=false;
+  if(mode==='prim')dim=c[2]===3;
+  if(mode==='comp')dim=!(i===sel||i===(sel+6)%12);
+  s+=`<path class="seg${dim?' dim':''}" data-i="${i}" d="M${x0} ${y0}A${R} ${R} 0 0 1 ${x1} ${y1}L${x2} ${y2}A${r} ${r} 0 0 0 ${x3} ${y3}Z" fill="${c[1]}" stroke="#fff" stroke-width="3"><title>${c[0]}</title></path>`;
+  if(mode==='prim'&&c[2]<3){const [tx,ty]=pt(140,(i*30-90)*Math.PI/180);s+=`<text x="${tx}" y="${ty+5}" text-anchor="middle" font-size="15" font-weight="900" fill="#fff" pointer-events="none">${c[2]===1?'Ү':'ҮҮ'}</text>`}
+ });
+ if(mode==='warm'){s+=`<path d="M200 6 A194 194 0 0 1 386 250" fill="none" stroke="#e4202a" stroke-width="8" stroke-linecap="round"/><path d="M340 336 A194 194 0 0 1 14 250" fill="none" stroke="#1f5fbf" stroke-width="8" stroke-linecap="round"/>`}
+ if(mode==='comp'){const a=(sel*30-90)*Math.PI/180,b=((sel+6)*30-90)*Math.PI/180;const [x,y]=pt(140,a),[u,v]=pt(140,b);s+=`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="#151826" stroke-width="5" stroke-dasharray="10 8"/>`}
+ s+=`<circle cx="200" cy="200" r="80" fill="${W[sel][1]}" stroke="#fff" stroke-width="6"/><text x="200" y="196" text-anchor="middle" font-size="22" font-weight="900" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.35)" stroke-width="3">${W[sel][0]}</text><text x="200" y="222" text-anchor="middle" font-size="14" font-weight="800" fill="#fff" style="paint-order:stroke" stroke="rgba(0,0,0,.35)" stroke-width="3">${kind[W[sel][2]]}</text>`;
+ $('#wheel').innerHTML=s;
+ const c=W[sel],o=W[(sel+6)%12];
+ $('#info').innerHTML=`<b>${c[0]}</b> — ${kind[c[2]]} · ${warm(sel)} өнгө<br>Хэрхэн гаргах: ${c[2]===1?'Үндсэн өнгө, бусад өнгийг холиод гаргахгүй.':esc(mixOf(sel))}<br>Эсрэг өнгө: <b style="font-size:16px">${o[0]}</b> — хажууд нь тавихад тодорно, хольбол хир болно.`;
+}
+$('#wheel').addEventListener('click',e=>{const t=e.target.closest('.seg');if(t){sel=+t.dataset.i;drawWheel()}});
+$('#modes').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;mode=b.dataset.m;for(const x of $('#modes').children)x.setAttribute('aria-pressed',x===b);drawWheel()});
+drawWheel();
+
+/* 2. Өнгөний хүснэгт */
+const mixes=[['Шар','#ffd400','Хөх','#1f5fbf','Ногоон','#2ba84a'],['Улаан','#e4202a','Шар','#ffd400','Улбар шар','#f7941d'],['Улаан','#e4202a','Хөх','#1f5fbf','Ягаан','#7b2d8e']];
+$('#mixes').innerHTML=mixes.map(m=>`<div class="eq" style="margin:10px 0"><span class="dot" style="background:${m[1]}"></span>+<span class="dot" style="background:${m[3]}"></span>=<span class="dot" style="background:${m[5]}"></span>${m[4]}</div>`).join('');
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const mixw=(h,t)=>'rgb('+hex(h).map(v=>Math.round(v+(255-v)*t)).join(',')+')';
+$('#tints').innerHTML=[['Улаан','#e4202a'],['Шар','#ffd400'],['Хөх','#1f5fbf']].map(c=>`<div class="strip" style="margin:8px 0">${[0,.18,.36,.54,.72].map((t,k)=>`<div style="background:${mixw(c[1],t)};color:${k<2&&c[0]!=='Шар'?'#fff':'#151826'}">${k}</div>`).join('')}</div>`).join('');
+$('#dagnaas').innerHTML=['#2ba84a','#e4202a'].map(h=>`<div class="strip" style="margin:8px 0">${[0,.3,.6].map((t,k)=>`<div style="background:${mixw(h,t)};color:${k?'#151826':'#fff'}">${k+1}</div>`).join('')}</div>`).join('')+`<div class="strip" style="margin:8px 0">${['#222','#555','#888','#bbb','#eee'].map((c,k)=>`<div style="background:${c};color:${k<2?'#fff':'#151826'}">${k?'':'зарц'}</div>`).join('')}</div>`;
+const M7=[['Шунх','улаан','#d7262b'],['Хонд','улбар шар','#f28c28'],['Шар','шар','#f2b705'],['Ногоон','ногоон','#2e9d48'],['Арам','цэнхэр','#2f9bd7'],['Тэн','номин хөх','#1f3f99'],['Энгэсэг','ягаан','#c2398f']];
+$('#mn7').innerHTML=M7.map(c=>`<div style="background:${c[2]}">${c[0]}<small>${c[1]} · эцэг</small></div>`).join('')+`<div style="background:#fff;color:#151826;border:2px solid var(--line)">Цагаан<small>эх өнгө</small></div><div style="background:${mixw('#d7262b',.55)};color:#151826">Цайвар улаан<small>хүү өнгө</small></div><div style="background:#8a8a8a">Саарал<small>зарц өнгө</small></div>`;
+
+/* 3. Геометр биет */
+$('#lblbtn').addEventListener('click',e=>{const on=$('#solids').classList.toggle('showl');e.currentTarget.setAttribute('aria-pressed',on)});
+$('#frbtn').addEventListener('click',e=>{const on=$('#nat').classList.toggle('fr');e.currentTarget.setAttribute('aria-pressed',on)});
+
+/* 5. Хээ угалз */
+const H=[
+ ['Алхан хээ','5-р анги, х.30',40,40,'M0 34 H30 V6 H8 V26 H22 V14 H16 M30 34 H40','Шулуун зураасыг ижил алхмаар солбиулж давтана.'],
+ ['Чагтан хээ','1-р анги, х.10',40,40,'M15 8 H25 V15 H32 V25 H25 V32 H15 V25 H8 V15 H15Z M0 2 H40 M0 38 H40','Чагт хэлбэрийг давтаж, хоёр шугамаар хүрээлнэ.'],
+ ['Ханан хээ','3-р анги',20,40,'M0 6 L20 34 M0 34 L20 6 M0 2 H20 M0 38 H20','Гэрийн ханын тор шиг ташуу зураасууд огтлолцоно.'],
+ ['Эвэр угалз','2–3-р анги',60,40,'M30 38 V24 C30 10 16 4 10 12 C6 18 12 24 18 20 M30 24 C30 10 44 4 50 12 C54 18 48 24 42 20 M0 38 H60','Аргалийн эвэр шиг хоёр тийш эргэлдэнэ, тэгш хэмтэй.'],
+ ['Хамар угалз','3-р анги, х.31',50,40,'M0 30 C6 30 8 12 20 10 C30 9 32 20 25 21 C20 22 19 16 23 15 M20 10 C34 10 36 30 50 30','Амьтны хамрын нугалааснаас үүссэн муруй угалз.'],
+ ['Үүлэн хээ','5-р анги, х.36',60,40,'M0 32 C0 14 22 12 22 24 C22 31 13 31 14 25 M22 24 C24 8 46 8 46 22 C46 29 37 29 38 23 M46 22 C50 14 60 18 60 32','Үүлний лоовууг давхарлан, дагнаасаар орон зайтай болгоно.'],
+ ['Өлзий хээ','3-р анги, х.32',66,66,'M30 6 L54 30 L30 54 L6 30Z M22 14 L46 38 M38 14 L14 38 M14 22 L38 46 M46 22 L22 46 M30 6 C22 -2 14 6 18 18 M54 30 C62 22 54 14 42 18 M30 54 C38 62 46 54 42 42 M6 30 C-2 38 6 46 18 42','Тасралтгүй, төгсгөлгүй хэлхээ. Урт наслалт, хөгжлийг бэлгэддэг. (хялбарчилсан)',3],
+];
+const HC=[['Улаан','#d7262b'],['Хөх','#1f5fbf'],['Ногоон','#2e9d48'],['Алт шар','#e3a400'],['Цагаан','#ffffff'],['Хар','#151826']];
+const HB=[['Цагаан','#ffffff'],['Нагтан (хар)','#151826'],['Мартан (улаан)','#b3141b'],['Цэнхэр','#dfeaf9']];
+let hc=1,hb=0;
+function drawHee(){
+ $('#hcol').innerHTML=HC.map((c,i)=>`<button class="sw" data-i="${i}" aria-pressed="${i===hc}" aria-label="${c[0]}" title="${c[0]}" style="background:${c[1]}"></button>`).join('');
+ $('#hbg').innerHTML=HB.map((c,i)=>`<button data-i="${i}" aria-pressed="${i===hb}">${c[0]}</button>`).join('');
+ $('#hees').innerHTML=H.map((h,i)=>`<div class="hee"><svg viewBox="0 0 320 ${h[3]+20}" aria-label="${h[0]}"><rect width="320" height="${h[3]+20}" fill="${HB[hb][1]}"/><defs><pattern id="p${i}" patternUnits="userSpaceOnUse" y="10" width="${h[2]}" height="${h[3]}"><path transform="translate(${h[6]||0} ${h[6]||0})" d="${h[4]}" fill="none" stroke="${HC[hc][1]}" stroke-width="3.5" stroke-linecap="square"/></pattern></defs><rect x="0" y="10" width="320" height="${h[3]}" fill="url(#p${i})"/></svg><h3 style="margin-top:10px">${h[0]} <span class="tag">${h[1]}</span></h3><p class="note" style="margin:0">${h[5]}</p></div>`).join('');
+}
+$('#hcol').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hc=+b.dataset.i;drawHee()}});
+$('#hbg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){hb=+b.dataset.i;if(HB[hb][1]==='#151826'&&hc===5)hc=4;if(hb!==1&&hc===4)hc=1;drawHee()}});
+drawHee();
+
+/* 6. Зураачид */
+const Z=[
+ ['Б.Шарав','Монголын нэг өдөр','1912 · даавуу, шороон будаг',5,'х.15 (задгай зохиомж)'],
+ ['Г.Занабазар','Эхийн хөрөг','даавуу, шороон будаг',4,'х.18 (нэг төвт зохиомж)'],
+ ['Г.Занабазар','Ногоон дарь эх','баримал',5,'х.6'],
+ ['Л.Гаваа','Алтайн уулс','уран зураг',5,'х.6'],
+ ['Л.Гаваа','Кино механикч','уран зураг',5,'х.22 (алслалт)'],
+ ['О.Цэвэгжав','Гүү саалт','1952 · зотон, тос',3,'х.26'],
+ ['О.Цэвэгжав','Ууланд','1957 · зотон, тос',5,'х.19'],
+ ['О.Цэвэгжав','Азарганы ноцолдоон','1957 · зотон, тос',4,'х.27'],
+ ['Ч.Ичинноров','Эх нутгийн эзэн','1981 · зотон, тос',3,'х.26'],
+ ['Ц.Цэгмэд','Өглөө','2004 · зотон, тос',3,'х.7 (дулаан, хүйтэн өнгө)'],
+ ['Ц.Цэгмэд','Торгон замын тэмээн жин','2011 · зотон, тос',3,'х.23'],
+ ['Д.Эрдэнэбилэг','Орой','1996 · зотон, тос',3,'х.7'],
+ ['А.Ариунболд','Нүүдэл','2010 · зотон, тос',3,'х.23'],
+ ['С.Баярбаатар','Өвөө, эмээ, би','2008 · зотон, тос',3,'х.24'],
+ ['Д.Санжаажамц','Нүүх үү','2009 · даавуу, гуаш',3,'х.25'],
+ ['Д.Санжаажамц','Аргалд явсан ээж','2006 · цаас, гуаш',4,'х.35'],
+ ['Ч.Цогбаяр','Хургачин охин','2010 · зотон, тос',3,'х.27'],
+ ['Б.Насанцэнгэл','Зураач охин','2011 · зотон, тос',3,'х.28'],
+ ['Х.Цэрэндорж','Зарцын нүүдэл','1968 · даавуу, гуаш',3,'х.29'],
+ ['Ц.Минжүүр','Бага нуур','1964 · даавуу, гуаш',4,'х.31'],
+ ['Х.Энхномин','Гэр бүл','2011 · зотон, тос',4,'х.32'],
+ ['Т.Нурмаажав','Дэлхий ээж','2011 · даавуу, гуаш',4,'х.33'],
+ ['Д.Бадам','Төрсөн нутаг','2011 · цаас, усан будаг',4,'х.34'],
+ ['Д.Уртнасан','Мандухай сэцэн хатан','нагтан зураг',4,'х.36'],
+ ['Г.Дунбүрээ','Ээж уул','1970 · зотон, тос',5,'х.17 (давтамж)'],
+ ['Б.Баясгалан','Сарлагтайн нуруу','2001 · зотон, тос',5,'х.19 (өнцөглөсөн зохиомж)'],
+ ['Н.Цүлтэм','Үүлэн чуулган','1977 · зотон, тос',5,'х.36 (монгол зургийн орон зай)'],
+];
+let zg=0;
+function drawZ(){
+ $('#zgr').innerHTML=['Бүгд',3,4,5].map((g,i)=>`<button data-g="${i?g:0}" aria-pressed="${(i?g:0)===zg}">${i?g+'-р анги':g}</button>`).join('');
+ $('#ztb').innerHTML=Z.filter(z=>!zg||z[3]===zg).map(z=>`<tr><td><b>${z[0]}</b></td><td>«${z[1]}»</td><td>${z[2]}</td><td>${z[3]}-р анги, ${z[4]}</td></tr>`).join('');
+}
+$('#zgr').addEventListener('click',e=>{const b=e.target.closest('button');if(b){zg=+b.dataset.g;drawZ()}});
+drawZ();
+$('#unshih').innerHTML=['Зураачийн нэр, зургийн нэр','Гол дүр: хэн, юу хийж байна?','Туслах дүр, байгаль орчин','Улирал, өдрийн цаг','Өнгө зохицол: ямар өнгө давамгайлсан бэ?','Бэлгэдэл: дүрс, өнгө юуг илэрхийлж байна?','Монгол ахуй, хувцас, эд зүйлс','Миний сэтгэгдэл: юу таалагдсан бэ?'].map(t=>`<li>${t}</li>`).join('');
+
+/* 7. Алхамт карт */
+const mir=s=>s+`<g transform="matrix(-1 0 0 1 100 0)">${s}</g>`;
+const K=[
+ {n:'Эрвээхэй',g:'1-р анги, х.6',s:[
+  ['Их бие, толгой, сахал','<ellipse class="f" fill="#f7c600" cx="50" cy="57" rx="4.5" ry="18"/><circle class="f" fill="#f7c600" cx="50" cy="35" r="5.5"/><path d="M48 31 Q44 22 39 19 M52 31 Q56 22 61 19"/>'],
+  ['Дээд далавч',mir('<path class="f" fill="#ef6aa0" d="M46 46 C36 20 10 20 13 40 C16 55 36 54 46 51Z"/>')],
+  ['Доод далавч',mir('<path class="f" fill="#8e6bd8" d="M46 58 C34 57 20 66 24 79 C29 89 42 80 46 64Z"/>')],
+  ['Далавчны хээ',mir('<circle class="f" fill="#ffd400" cx="28" cy="38" r="6"/><circle class="f" fill="#5aa9ff" cx="34" cy="71" r="4"/>')],
+  ['Будах','']]},
+ {n:'Цэцэг',g:'1-р анги, х.8',s:[
+  ['Иш','<path d="M50 92 V46"/>'],
+  ['Дээд дэлбээ',mir('<path class="f" fill="#f48fb1" d="M50 45 C38 16 18 30 48 45Z"/>')],
+  ['Доод дэлбээ',mir('<path class="f" fill="#f48fb1" d="M50 46 C28 48 24 68 48 48Z"/>')],
+  ['Навч',mir('<path class="f" fill="#5cb85c" d="M50 76 C40 63 25 66 21 73 C33 81 44 80 50 76Z"/>')],
+  ['Цэцгийн гол','<circle class="f" fill="#ffd400" cx="50" cy="46" r="6"/>'],
+  ['Будах','']]},
+ {n:'Гацуур (тэгш хэм)',g:'1-р анги, х.7',s:[
+  ['Голын шугам','<path class="dash" d="M50 6 V94"/>'],
+  ['Хагасыг зурах','<path d="M50 10 L36 32 H44 L30 54 H40 L24 78 H50"/>'],
+  ['Нөгөө талыг тусгах','<path d="M50 10 L64 32 H56 L70 54 H60 L76 78 H50"/>'],
+  ['Их бие','<rect class="f" fill="#8a5a2b" x="45" y="78" width="10" height="13"/>'],
+  ['Будах','<path class="f" fill="#2e9d48" d="M50 10 L36 32 H44 L30 54 H40 L24 78 H76 L60 54 H70 L56 32 H64Z"/>']]},
+ {n:'Загас',g:'2–3-р анги',s:[
+  ['Бие — зууван','<ellipse class="f" fill="#4aa3df" cx="45" cy="50" rx="28" ry="17"/>'],
+  ['Сүүл — гурвалжин','<path class="f" fill="#2f7fc1" d="M72 50 L92 35 V65Z"/>'],
+  ['Нүд','<circle class="f" fill="#151826" cx="30" cy="46" r="3.5"/>'],
+  ['Сэрвээ','<path class="f" fill="#2f7fc1" d="M38 34 Q48 20 58 35Z M42 66 Q50 77 57 65Z"/>'],
+  ['Хайрс','<path d="M46 40 q6 10 0 20 M56 40 q6 10 0 20 M36 43 q5 7 0 14"/>'],
+  ['Будах','']]},
+ {n:'Морь — араг зураг',g:'4-р анги, х.23–28',s:[
+  ['Араг шугам','<path d="M30 30 L40 44 H70 M30 30 L20 38 M40 44 L38 74 M45 44 L46 74 M66 44 L64 74 M70 44 L72 74 M70 44 L80 58"/>'],
+  ['Их бие','<ellipse class="f" fill="#b5763a" cx="55" cy="49" rx="20" ry="10"/>'],
+  ['Толгой, хүзүү','<path class="f" fill="#b5763a" d="M40 46 L31 26 Q26 21 20 30 L17 37 Q21 42 28 37 L36 54Z"/>'],
+  ['Хөл','<path class="f" fill="#b5763a" d="M37 54 L36 76 H41 L42 56Z M44 56 L45 76 H50 L49 56Z M62 56 L61 76 H66 L67 56Z M69 54 L70 76 H75 L73 52Z"/>'],
+  ['Дэл, сүүл','<path class="f" fill="#4a2a10" d="M31 25 Q38 30 41 44 L37 44 Q33 34 29 28Z M74 46 Q86 54 80 68 Q80 56 72 50Z"/>'],
+  ['Будах','']]},
+ {n:'Хүний нүүр',g:'5-р анги, х.24',s:[
+  ['Өндөг хэлбэрийн зууван','<ellipse class="f" fill="#f5d2b5" cx="50" cy="52" rx="23" ry="31"/>'],
+  ['Босоо, хэвтээ тэнхлэг','<path class="dash" d="M50 18 V86 M25 52 H75"/>'],
+  ['Нүд — хэвтээ тэнхлэг дээр','<ellipse cx="40" cy="52" rx="5" ry="3"/><ellipse cx="60" cy="52" rx="5" ry="3"/><circle class="f" fill="#151826" cx="40" cy="52" r="1.6"/><circle class="f" fill="#151826" cx="60" cy="52" r="1.6"/>'],
+  ['Хамар — нүдний доор','<path d="M49 55 L46 66 H53"/>'],
+  ['Ам','<path class="f" fill="#e0727a" d="M42 73 Q50 79 58 73 Q50 76 42 73Z"/>'],
+  ['Чих, үс','<ellipse class="f" fill="#f0c4a3" cx="27" cy="56" rx="3" ry="6"/><ellipse class="f" fill="#f0c4a3" cx="73" cy="56" rx="3" ry="6"/><path class="f" fill="#3b2a20" d="M27 48 Q24 19 50 19 Q76 19 73 48 Q66 30 50 31 Q34 30 27 48Z"/>'],
+  ['Будах','']]},
+];
+let kk=0;
+function drawK(){
+ $('#kpick').innerHTML=K.map((k,i)=>`<button data-i="${i}" aria-pressed="${i===kk}">${k.n}</button>`).join('');
+ const k=K[kk];$('#kmeta').textContent=k.g+' · '+(k.s.length)+' алхам';
+ $('#ksteps').innerHTML=k.s.map((st,i)=>{const done=i===k.s.length-1&&st[0]==='Будах';
+  const body=k.s.slice(0,i+1).map((x,j)=>`<g class="${j===i&&!done?'new':''}">${x[1]}</g>`).join('');
+  return `<div class="kst"><svg viewBox="0 0 100 100" class="${done?'done':'o'}" aria-label="${esc(st[0])}">${body}</svg><span class="n">${i+1}</span>${st[0]}</div>`}).join('');
+}
+$('#kpick').addEventListener('click',e=>{const b=e.target.closest('button');if(b){kk=+b.dataset.i;drawK()}});
+drawK();
+
+/* 9. Рубрик */
+const RL=['1 · Дэмжлэг хэрэгтэй','2 · Хөгжиж буй','3 · Хангасан','4 · Давсан'];
+const R=[[
+ ['Санаа, агуулга','Сэдэвтэй холбоогүй, санаа тодорхойгүй','Сэдэвтэй холбоотой ч санаа бүрэн биш','Сэдэвтээ тохирсон, санаа ойлгомжтой','Өвөрмөц санааг дэлгэрэнгүй илэрхийлсэн'],
+ ['Зохиомж','Дүрс цаасны нэг хэсэгт бөөгнөрсөн','Байрлал хэсэгчлэн тэнцвэртэй','Гол, туслах дүр зөв байрлалтай','Зохиомжийн аргыг зориуд хэрэглэсэн'],
+ ['Өнгө','Өнгө санамсаргүй, жигд бус будсан','Тохирох өнгө сонгосон ч жигд бус','Өнгийг зорилгодоо тохируулж жигд будсан','Дагнаас, дулаан/хүйтэн, эсрэг өнгөөр мэдрэмж илэрхийлсэн'],
+ ['Хэлбэр, зураас','Хэлбэр танигдахгүй','Хэлбэр танигдах ч харьцаа алдагдсан','Хэлбэр, харьцаа зөв','Хөдөлгөөн, гэрэл сүүдэр үнэмшилтэй'],
+ ['Нямбай, дуусгалт','Дуусаагүй, бохир','Дууссан ч нямбай бус','Цэвэр, бүрэн дууссан','Хүрээ, нарийн хэсгийг тодруулж нямбай дуусгасан'],
+ ['Тайлбарлах','Бүтээлээ тайлбарлаж чадахгүй','Багшийн асуултаар тайлбарлана','Юу, яаж хийснээ өөрөө хэлнэ','Санаа, сонголтоо үндэслэлтэй тайлбарлана']],[
+ ['Төлөвлөлт','Төлөвлөгөөгүй, санамсаргүй эхэлсэн','Багшийн тусламжтай төлөвлөсөн','Ноорог зурж, материалаа сонгосон','Хэд хэдэн хувилбараас шилдгийг сонгосон'],
+ ['Хэмжих, хайчлах, нугалах','Шугамаас ихээр хазайсан','Хэсэгчлэн зөв','Шугамын дагуу зөв, нямбай','Нарийн хэсгийг ч алдаагүй гүйцэтгэсэн'],
+ ['Угсралт, бат бөх','Хэсгүүд салж унасан','Угсарсан ч сул','Бат бөх, хэлбэрээ барьсан','Хөдөлгөөн, хэрэглээнд туршигдсан'],
+ ['Бүтээлч шийдэл','Загварыг дуурайх төдий','Бага зэрэг өөрчилсөн','Өөрийн санаа, чимэглэл нэмсэн','Шинэ, өвөрмөц шийдэл гаргасан'],
+ ['Аюулгүй ажиллагаа','Дүрэм зөрчсөн','Сануулгаар дүрэм баримталсан','Дүрэм баримталж, ажлын байраа цэвэрлэсэн','Бусдад дүрмийг сануулж тусалсан'],
+ ['Тайлбар, хэрэглээ','Тайлбарлаж чадахгүй','Асуултаар тайлбарлана','Зориулалт, хийсэн аргаа хэлнэ','Сайжруулах санаагаа хэлнэ']]];
+let rb=0,rs=[];
+function drawR(){
+ rs.length=6;
+ $('#rub').innerHTML=`<thead><tr><th>Шалгуур</th>${RL.map(l=>`<th>${l}</th>`).join('')}</tr></thead><tbody>${R[rb].map((r,i)=>`<tr><td>${r[0]}</td>${[1,2,3,4].map(v=>`<td data-r="${i}" data-v="${v}" class="${rs[i]===v?'pick':''}" tabindex="0" role="button" aria-pressed="${rs[i]===v}">${r[v]}</td>`).join('')}</tr>`).join('')}</tbody>`;
+ const t=rs.reduce((a,b)=>a+(b||0),0);$('#rsc').textContent=t;
+ $('#rlvl').textContent=rs.filter(Boolean).length<6?`${rs.filter(Boolean).length}/6 шалгуур үнэлсэн`:t>=21?'Давсан':t>=15?'Хангасан':t>=9?'Хөгжиж буй':'Дэмжлэг хэрэгтэй';
+}
+const pickR=e=>{const c=e.target.closest('td[data-r]');if(!c)return;rs[+c.dataset.r]=+c.dataset.v;drawR()};
+$('#rub').addEventListener('click',pickR);
+$('#rub').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pickR(e)}});
+[0,1].forEach(i=>$('#rb'+i).addEventListener('click',()=>{rb=i;rs=[];$('#rb0').setAttribute('aria-pressed',i===0);$('#rb1').setAttribute('aria-pressed',i===1);drawR()}));
+$('#rclr').addEventListener('click',()=>{rs=[];drawR()});
+$('#rcopy').addEventListener('click',async()=>{const t=rs.reduce((a,b)=>a+(b||0),0);const txt=`${$('#rname').value||'Сурагч'} — ${rb?'Технологи, бүтээл':'Зураг, дүрслэл'}: `+R[rb].map((r,i)=>`${r[0]} ${rs[i]||'-'}`).join(', ')+`. Нийт ${t}/24 (${$('#rlvl').textContent}).`;try{await navigator.clipboard.writeText(txt);$('#rmsg').textContent='Хуулагдлаа'}catch{$('#rmsg').textContent=txt}});
+drawR();
+
+/* 10. Даалгаврын сан */
+const T=[{"g":1,"u":"Бүлэг 3. Зохиомж","t":"Тэгш хэм гэж юу вэ?","p":"5–6","d":"Цаас нугалж дугуй дүрс хайчлах; эрвээхэй, зүрх зурах"},{"g":1,"u":"Бүлэг 3. Зохиомж","t":"Тэгш хэмийг бүтээе","p":"7–8","d":"Цаасан гацуур; будгаар тэгш хэмтэй хээ; навчаар эрвээхэй"},{"g":1,"u":"Бүлэг 3. Зохиомж","t":"Давтамж","p":"9–10","d":"Зураас, дүрсийг давтах; чагтан хээ зурах"},{"g":1,"u":"Бүлэг 3. Зохиомж","t":"Орон зай","p":"11–12","d":"Ойр, холын зүйлийг ажиглаж зурах"},{"g":1,"u":"Бүлэг 3. Зохиомж","t":"Эд юмсын байрлалыг дүрсэлье","p":"13–14","d":"Дээр, доор, хажууд гэсэн байрлалыг зурах"},{"g":1,"u":"Бүлэг 3. Зохиомж","t":"Урлан бүтээхүй","p":"15–16","d":"«Манай сум, дүүрэг» сэдэвт зураг; өөрийгөө үнэлэх"},{"g":1,"u":"Бүлэг 4. Дүрслэн бүтээхүй","t":"Бүдэг ба тод зураас","p":"17–18","d":"Харандааг хөнгөн, хүчтэй дарж зураас зурах"},{"g":1,"u":"Бүлэг 4. Дүрслэн бүтээхүй","t":"Цаас, хайч, цавууг зөв хэрэглэе","p":"19–20","d":"Хайч барих, дамжуулах дүрэм; шугамаар хайчлах"},{"g":1,"u":"Бүлэг 4. Дүрслэн бүтээхүй","t":"Өнгийн цаасаар дүрс бүтээе","p":"21–22","d":"Хэлбэр хайчилж нийлүүлэн дүрс бүтээх"},{"g":1,"u":"Бүлэг 4. Дүрслэн бүтээхүй","t":"Байгалийн материалаар урлая","p":"23–24","d":"Навч, өвс, чулуугаар бүтээл"},{"g":1,"u":"Бүлэг 4. Дүрслэн бүтээхүй","t":"Наамал бүтээл урлая","p":"25–26","d":"Өнгийн цаасан наамал"},{"g":1,"u":"Бүлэг 4. Дүрслэн бүтээхүй","t":"Урлан бүтээхүй","p":"27–28","d":"Бүлгийн нэгдсэн бүтээл; өөрийгөө үнэлэх"},{"g":1,"u":"Бүлэг 5. Урлан бүтээхүй","t":"Баримал гэж юу вэ?","p":"29–30","d":"Зураг, баримлын ялгааг ажиглах"},{"g":1,"u":"Бүлэг 5. Урлан бүтээхүй","t":"Баримлын шавраар хэлбэр үүсгэе","p":"31–32","d":"Бөөрөнхийлөх, цувих, хавтгайлах"},{"g":1,"u":"Бүлэг 5. Урлан бүтээхүй","t":"Баримлын шавраар амьтан урлая","p":"33–34","d":"Хэсгүүдийг холбож амьтан хийх"},{"g":1,"u":"Бүлэг 5. Урлан бүтээхүй","t":"Цаасаар шувуу, онгоц бүтээе","p":"35–36","d":"Цаас нугалах"},{"g":1,"u":"Бүлэг 5. Урлан бүтээхүй","t":"Цаасан завь, байшин бүтээе","p":"37–38","d":"Цаас нугалах"},{"g":1,"u":"Бүлэг 5. Урлан бүтээхүй","t":"Урлан бүтээхүй","p":"39–40","d":"«Солонго» сэдэвт баримал; жимс, ногоо хийх; өөрийгөө үнэлэх"},{"g":2,"u":"Үндсэн ба үүсмэл өнгө","t":"Үндсэн ба үүсмэл өнгийн ялгааг таних","p":"6–7","d":"Хуруугаар үүсмэл өнгө гаргах; цаасан дүрс наах"},{"g":2,"u":"Үндсэн ба үүсмэл өнгө","t":"Үндсэн ба үүсмэл өнгийг ашиглах","p":"8–9","d":"Өнгөний хүрд; «Өнгөт тоглоом»"},{"g":2,"u":"Үндсэн ба үүсмэл өнгө","t":"Үндсэн ба үүсмэл өнгүүдийг хольж бүтээл хийх","p":"10–11","d":"Дусал нэмж өнгө гаргаж хүснэгт бөглөх"},{"g":2,"u":"Үндсэн ба үүсмэл өнгө","t":"Усан будаг, тосон харандаагаар зурах","p":"12","d":"Анааш зурах"},{"g":2,"u":"Гэр бүл, толбо, цэгээр зурах","t":"Гэр бүл, садан төрлөө зурах","p":"13–14","d":"Гараа тойруулан зурж гэр бүлээ зурах; ургийн мод"},{"g":2,"u":"Гэр бүл, толбо, цэгээр зурах","t":"Хуванцар дээр зураг зурах","p":"15–16","d":"Цавуудсан сав дээр гуашаар зурах"},{"g":2,"u":"Гэр бүл, толбо, цэгээр зурах","t":"Толбо, цэг, зураасаар бүтээл хийх","p":"17–18","d":"Хурууны толбо; соруулаар будаг үлээх"},{"g":2,"u":"Зураас ба хээ","t":"Махир зураасаар зурах","p":"19–20","d":"Могой, мөчир, дэгдээхэй зурах"},{"g":2,"u":"Зураас ба хээ","t":"Зураасаар хээ зохиох","p":"21–22","d":"Шулуун, тахир, нуман зураасаар хээ"},{"g":2,"u":"Зураас ба хээ","t":"Хатуу цаасаар зураас үүсгэж зурах","p":"23","d":"Цаасны ирмэгээр дардас"},{"g":2,"u":"Зураас ба хээ","t":"Цэцэг, навч, өвсийг хялбар аргаар зурах","p":"24","d":"Дардсаар цэцэгс"},{"g":2,"u":"Зураас ба хээ","t":"Махир зураасаар зурах арга давтах","p":"25–26","d":"Нуугдсан амьтдыг олох"},{"g":2,"u":"Дүрс, уншсан зүйл, хол ойр","t":"Дүрсийн хэлбэр хэмжээг өөрчлөх","p":"27–28","d":"Төрийн далбааны өнгө; үндсэн дүрсээр наамал"},{"g":2,"u":"Дүрс, уншсан зүйл, хол ойр","t":"Уншсан зүйлийнхээ агуулгыг зургаар илэрхийлэх","p":"29–30","d":"«Цэнхэр салхи», «Үхэр тэрэг» шүлэг"},{"g":2,"u":"Дүрс, уншсан зүйл, хол ойр","t":"Хүүхэлдэйн киноны баатрыг зурах","p":"31–32","d":"Дуртай баатраа зурах"},{"g":2,"u":"Дүрс, уншсан зүйл, хол ойр","t":"Хол, ойр байршлыг дүрслэн харуулах","p":"33–34","d":"Савхаар морины хөдөлгөөн; наана, цаана"},{"g":2,"u":"Дагнаас, эвэр угалз, чулуун зураг","t":"Хоёр зурвасаар дагнааслан зурах","p":"35–36","d":"Ногоон өнгөөр дагнаас үүсгэх"},{"g":2,"u":"Дагнаас, эвэр угалз, чулуун зураг","t":"Эвэр угалз зурах","p":"37–38","d":"Ам дөрвөлжинд эвэр угалз байрлуулах"},{"g":2,"u":"Дагнаас, эвэр угалз, чулуун зураг","t":"Чулуун дээр зурах","p":"39–40","d":"Хадны зургаас санаа авч чулуу будах"},{"g":2,"u":"Цаас нугалах, хуйлах","t":"Үндсэн дүрсээр нийлмэл дүрс бүтээх","p":"41","d":"Гэр, байшин наамал"},{"g":2,"u":"Цаас нугалах, хуйлах","t":"Цаас нугалж дүрс үүсгэх","p":"42–43","d":"Тахиа, гөлөг нугалах"},{"g":2,"u":"Цаас нугалах, хуйлах","t":"Цаасаар хөдөлгөөнт бүтээл хийх","p":"44–45","d":"Пүршин дээрх «Шувууд»"},{"g":2,"u":"Цаас нугалах, хуйлах","t":"Хуйлсан цаасаар дүрс бүтээх","p":"46","d":"Заан хийх"},{"g":2,"u":"Цаас нугалах, хуйлах","t":"Цаас хуйлах, тэнийлгэх","p":"47","d":"Шулуун, ташуу хуйлах"},{"g":2,"u":"Цаас нугалах, хуйлах","t":"Цаас хуйлж бүтээл хийх","p":"48","d":"Хуйлсан цаасан жааз"},{"g":2,"u":"Хүүхэлдэй, тоглоом, техникийн загвар","t":"Хүүхэлдэй хийх","p":"49–50","d":"Хуруун хүүхэлдэй; «Гэр бүл»"},{"g":2,"u":"Хүүхэлдэй, тоглоом, техникийн загвар","t":"Цаасаар хөдөлгөөнт тоглоом хийж тоглох","p":"51–52","d":"«Хөгжилтэй туулай», «Шувуухай»"},{"g":2,"u":"Хүүхэлдэй, тоглоом, техникийн загвар","t":"Цэцэг хийх","p":"53","d":"Цаас хуйлах аргаар цэцэг"},{"g":2,"u":"Хүүхэлдэй, тоглоом, техникийн загвар","t":"Цацаг хийх","p":"54","d":"Гялгар уутаар цацаг"},{"g":2,"u":"Хүүхэлдэй, тоглоом, техникийн загвар","t":"Нийлмэл дүрсээр техникийн загвар бүтээх","p":"55–56","d":"Машин наамал; «Замын хөдөлгөөн»"},{"g":2,"u":"Хүүхэлдэй, тоглоом, техникийн загвар","t":"Олон дүрс ашиглаж тоглоом зохион бүтээх","p":"57–58","d":"«Долоодой» тоглоом"},{"g":2,"u":"Баримал ба байгалийн материал","t":"Нялж наах аргаар баримал барих","p":"59–60","d":"Цэцэг, цох; унага"},{"g":2,"u":"Баримал ба байгалийн материал","t":"Баримлын шаврыг холбох аргаар баримал барих","p":"61–64","d":"Тугал, шар шувуу, мөөг, зараа"},{"g":2,"u":"Баримал ба байгалийн материал","t":"Өвс, ургамлаар бүтээл хийх","p":"65","d":"Аалз, тогоруу"},{"g":2,"u":"Баримал ба байгалийн материал","t":"Навч, өвсөн наамал","p":"66","d":"Хулгана"},{"g":2,"u":"Баримал ба байгалийн материал","t":"Чулуугаар урлах","p":"67–68","d":"Чулуун нохой, эрвээхэй"},{"g":2,"u":"Төрөл бүрийн материал, чимэглэл","t":"Төрөл бүрийн материал ашиглах","p":"69–70","d":"Номын хавчуурга"},{"g":2,"u":"Төрөл бүрийн материал, чимэглэл","t":"Ширээний чимэглэл хийх","p":"71–72","d":"Хавчаар цэцэг; аалзны тор"},{"g":2,"u":"Төрөл бүрийн материал, чимэглэл","t":"Хөдөлгөөнт тоглоом хийх","p":"73–74","d":"Могой; тахиа, дэгдээхэй"},{"g":2,"u":"Төрөл бүрийн материал, чимэглэл","t":"Шувууны тэжээл бэлтгэхэд цаасан хайрцаг ашиглах","p":"75","d":"Шувууны тэжээлийн сав"},{"g":3,"u":"Дулаан, хүйтэн өнгө","t":"Дулаан хүйтэн өнгө мэдэх, турших","p":"6","d":"Туузан цаасыг дулаан, хүйтэн дэвсгэр дээр тавих"},{"g":3,"u":"Дулаан, хүйтэн өнгө","t":"Дулаан, хүйтэн өнгөөр дүрслэх","p":"7–9","d":"Хосоороо нэг зүйлийг хоёр өнгөөр будах; цагаантай холих"},{"g":3,"u":"Толбо, зураас, дардас","t":"Санамсаргүйгээр толболон зурах","p":"10–13","d":"Хурууны толбо; будаг уусгаж эрвээхэй"},{"g":3,"u":"Толбо, зураас, дардас","t":"Зураасны төрөл, бэлгэдэлтэй танилцах","p":"14","d":"Зураасны 5 төрлийн илэрхийлэл"},{"g":3,"u":"Толбо, зураас, дардас","t":"Хатуу цаас ашиглан зураасаар дүрслэх","p":"15","d":"Цаасны ирмэгээр дардас"},{"g":3,"u":"Толбо, зураас, дардас","t":"Үндсэн дүрсийг дардас гарган олшруулах","p":"16–17","d":"Төмсөн дардас; бор шувуу"},{"g":3,"u":"Хүүхдийн бүтээл унших, бодлоо зурах","t":"Хүүхдийн бүтээлийг унших","p":"18–20","d":"Гадаад, дотоодын хүүхдийн зургийг харьцуулах"},{"g":3,"u":"Хүүхдийн бүтээл унших, бодлоо зурах","t":"Хүүхдийн бүтээлээс төрсөн сэтгэгдлээ илэрхийлэх","p":"21","d":"Бүтээлд нэр өгөх, тайлбар бичих"},{"g":3,"u":"Хүүхдийн бүтээл унших, бодлоо зурах","t":"Хүүхэд бодлоо зурж, дүрслэх","p":"22","d":"Нэг төвт эсвэл задгай зохиомжоор зурах"},{"g":3,"u":"Уран зураг унших","t":"Бодит болон хийсвэр зургийг харьцуулан унших","p":"23–25","d":"Ц.Цэгмэд, А.Ариунболд, С.Баярбаатар, Д.Санжаажамц"},{"g":3,"u":"Уран зураг унших","t":"Монголын зураачдын уран зураг унших","p":"26–29","d":"«Гүү саалт», «Хургачин охин», «Зураач охин»"},{"g":3,"u":"Угалз ба дагнаас","t":"Эвэр угалзыг харьцуулах","p":"30","d":"Тэгш хэмтэй эвэр угалз хайчлах"},{"g":3,"u":"Угалз ба дагнаас","t":"Хамар угалзтай танилцах","p":"31–32","d":"Хамар угалзаар чимэглэл"},{"g":3,"u":"Угалз ба дагнаас","t":"Нэг өнгөөр дагнааслах","p":"33","d":"Гурван зурвас"},{"g":3,"u":"Угалз ба дагнаас","t":"Хоёр өнгөөр дагнааслах","p":"34","d":"Маалинга цэцэг"},{"g":3,"u":"Угалз ба дагнаас","t":"Гурван өнгөөр дагнааслах","p":"35","d":"Гурваас дээш өнгө"},{"g":3,"u":"Цаасаар загвар бүтээх","t":"Дүрсийн хэлбэрийг өөрчлөх аргаар загвар бүтээх","p":"36–42","d":"Эргэлдүүр; амьтны баг; хөдөлгөөнт мэндчилгээ"},{"g":3,"u":"Цаасаар загвар бүтээх","t":"Цаас нугалж загвар бүтээх","p":"43–44","d":"Зөгий; гахайн торой"},{"g":3,"u":"Цаасаар загвар бүтээх","t":"Хатуу цаас хэлбэржүүлэн амьтны загвар бүтээх","p":"45–46","d":"Дэгдээхэй; яст мэлхий"},{"g":3,"u":"Нугалж хайчлах, тоглоом","t":"Цаасыг нугалж хайчлах аргаар олон дүрс бүтээх","p":"47–49","d":"Хонхон цэцэг, маалинга цэцгэн хээ"},{"g":3,"u":"Нугалж хайчлах, тоглоом","t":"Цаасыг нугалж, хайчлах аргаар техникийн загвар бүтээх","p":"50","d":"Нисдэг тэрэг, машин"},{"g":3,"u":"Нугалж хайчлах, тоглоом","t":"Үлгэр ашиглан хайчлах аргаар загвар бүтээх","p":"51","d":"Нисдэг тэрэг"},{"g":3,"u":"Нугалж хайчлах, тоглоом","t":"Зургийн дагуу тоглоом хийх","p":"52","d":"Онгоц"},{"g":3,"u":"Материал ба баримал","t":"Байгалийн материал ашиглан бүтээл хийх","p":"53–54","d":"Навчин наамал"},{"g":3,"u":"Материал ба баримал","t":"Янз бүрийн материалаар бүтээл хийх","p":"55–59","d":"Хуруун тоглоом; аягаар онгоц, муур; даавуун наамал"},{"g":3,"u":"Материал ба баримал","t":"Энгийн биетүүдийг баримлаар бүтээх","p":"60–61","d":"Дүрс, биет, бодит зүйлийг харьцуулах"},{"g":3,"u":"Материал ба баримал","t":"Үйл явдал илэрхийлсэн баримал хийх","p":"62–63","d":"Загас ба амьтад; багийн бүтээл"},{"g":3,"u":"Утсан бүтээл","t":"Утас ашиглан бөмбөлөг хийх","p":"64","d":"Утсан бөмбөлөг"},{"g":3,"u":"Утсан бүтээл","t":"Гоёл чимэглэлд өнгийн ноосон утас ашиглах","p":"65","d":"Бамбарууш"},{"g":3,"u":"Утсан бүтээл","t":"Утсан цацаг хийх","p":"66","d":"Түлхүүрийн оосор"},{"g":3,"u":"Утсан бүтээл","t":"Утас гогцоолдож чимэглэл хийх","p":"67","d":"Цох"},{"g":4,"u":"Эсрэг өнгө","t":"Эсрэг өнгийг ялган таних","p":"6–7","d":"Эсрэг өнгийг холих туршилт"},{"g":4,"u":"Эсрэг өнгө","t":"Эсрэг өнгийг зураг дүрслэлд ашиглах","p":"8–11","d":"Гарын хуруугаар зохиомж; тосон харандаагаар зурах"},{"g":4,"u":"Толбо, хөгжим, зохиолоос сэдэвлэх","t":"Төрөл бүрийн материалаар толболон зурах","p":"12–13","d":"Навч, жимс, поролоноор толболох"},{"g":4,"u":"Толбо, хөгжим, зохиолоос сэдэвлэх","t":"Хөгжмийн аялгууг зургаар илэрхийлэх","p":"14–15","d":"«Би зурах дуртай» дуу"},{"g":4,"u":"Толбо, хөгжим, зохиолоос сэдэвлэх","t":"Зохиолоос сэдэвлэн зурах","p":"16–17","d":"«Алтан загасны үлгэр»; ардын үлгэр"},{"g":4,"u":"Зохиомж","t":"Нэг төвт зохиомжоор зураг зурах","p":"18–19","d":"«Ээж хурдан ирээсэй»"},{"g":4,"u":"Зохиомж","t":"Үндсэн дүрсийн байршил, зохиомж","p":"20–21","d":"Дардсаар чөлөөт зохиомж"},{"g":4,"u":"Мал, амьтан зурах","t":"Мал, амьтныг баримжаалан зурах","p":"22","d":"Таван хошуу мал"},{"g":4,"u":"Мал, амьтан зурах","t":"Морь дүрслэх","p":"23–25","d":"Чүдэнзээр хөдөлгөөн; үнэг, ямаа"},{"g":4,"u":"Мал, амьтан зурах","t":"Араг зургийн аргаар амьтан зурах","p":"26–28","d":"Баавгай, морь, шувуу"},{"g":4,"u":"Монгол зураг ба уран зураг унших","t":"Хүүхдийн уран зургийн бүтээл унших","p":"29","d":"«Монгол ахуй»"},{"g":4,"u":"Монгол зураг ба уран зураг унших","t":"Монгол зургийн аргаар зурах","p":"30","d":"Уул, ус, үүлийг монгол зургийн аргаар"},{"g":4,"u":"Монгол зураг ба уран зураг унших","t":"Монголын зураачдын бүтээл","p":"31","d":"Ц.Минжүүр «Бага нуур»; монгол зургийн өнгө"},{"g":4,"u":"Монгол зураг ба уран зураг унших","t":"Монголын зураачдын уран зургийн бүтээл унших","p":"32–35","d":"«Гэр бүл», «Дэлхий ээж», «Төрсөн нутаг», «Аргалд явсан ээж»"},{"g":4,"u":"Монгол зураг ба уран зураг унших","t":"Нагтан зураг зурах","p":"36","d":"Хар дэвсгэр дээр мал, амьтан"},{"g":4,"u":"Монгол зураг ба уран зураг унших","t":"Мартан зураг зурах","p":"37","d":"Улаан дэвсгэр дээр «Хөдөө нутаг»"},{"g":4,"u":"Цаас ба биетийн дэлгээс","t":"Цаасны үүсэл, цаас боловсруулах","p":"38–39","d":"Гурван хэмжээст ил захидал"},{"g":4,"u":"Цаас ба биетийн дэлгээс","t":"Тэгш өнцөгт биетийн дэлгээс байгуулах","p":"40–41","d":"Хайрцаг задлах; кити муур"},{"g":4,"u":"Цаас ба биетийн дэлгээс","t":"Тэгш өнцөгт биет бүтээх, загварчлах","p":"42–44","d":"Кубын дэлгээс; тоглоом"},{"g":4,"u":"Гурван хэмжээст бүтээл, загвар","t":"Хавтгай дүрсээр гурван хэмжээст бүтээл хийх","p":"45–46","d":"Гацуур мод, туулай"},{"g":4,"u":"Гурван хэмжээст бүтээл, загвар","t":"Хавтгай дүрс ашиглан бүтээл хийх","p":"47–48","d":"Анааш, заан"},{"g":4,"u":"Гурван хэмжээст бүтээл, загвар","t":"Төрөл бүрийн биетээр загвар бүтээх","p":"49–50","d":"Машин, тоглоом"},{"g":4,"u":"Гурван хэмжээст бүтээл, загвар","t":"Цаасаар гурван хэмжээст бүтээл хийх","p":"51–52","d":"Шинэ жилийн чимэглэл"},{"g":4,"u":"Гурван хэмжээст бүтээл, загвар","t":"Байгалийн материалаар бүтээл хийх","p":"53–54","d":"Шилэн савыг шавраар бүрэх"},{"g":4,"u":"Гурван хэмжээст бүтээл, загвар","t":"Цаасаар баримал урлах","p":"55–56","d":"Тогоруу, тахиа"},{"g":4,"u":"Техникийн загвар","t":"Техникийн загвар зохион бүтээх","p":"57–58","d":"Автомашины загвар"},{"g":4,"u":"Техникийн загвар","t":"Нисэх онгоцны загвар зохион бүтээх","p":"59–60","d":"Онгоцны дэлгээс"},{"g":4,"u":"Оёдол","t":"Оёдлын багаж хэрэгсэл ашиглах","p":"61–62","d":"Номын хавчуурга оёх"},{"g":4,"u":"Оёдол","t":"Жижиг эдлэлийн загвар зохион бүтээх","p":"63–64","d":"Түлхүүрийн оосор"},{"g":4,"u":"Оёдол","t":"Товч хадах","p":"65–66","d":"Товчоор зураг; ил захидал"},{"g":4,"u":"Хоол бэлтгэх, ажил мэргэжил","t":"Зууш хийх","p":"67","d":"Жимсэн ба талхтай зууш"},{"g":4,"u":"Хоол бэлтгэх, ажил мэргэжил","t":"Амин дэмээр баялаг салат хийх","p":"68–69","d":"Шинэ ногооны салат"},{"g":4,"u":"Хоол бэлтгэх, ажил мэргэжил","t":"Ажил мэргэжлийн тухай мэдэх","p":"70–71","d":"Гэр бүлийн гишүүдийн мэргэжил"},{"g":5,"u":"Дүрслэх урлагийн төрөл, монгол өнгө","t":"Дүрслэх урлагийн төрөл зүйлийг мэдэх","p":"6–7","d":"Бүтээлийн төрлийг тодорхойлох"},{"g":5,"u":"Дүрслэх урлагийн төрөл, монгол өнгө","t":"Өнгийн уламжлалт нэршил, бэлгэдэл","p":"8–9","d":"Эцэг, эх өнгө хольж хүү өнгө гаргах"},{"g":5,"u":"Дүрслэх урлагийн төрөл, монгол өнгө","t":"Орон зайн ялгааг өнгөөр илэрхийлэх","p":"10","d":"Гуашаар уулс зурах"},{"g":5,"u":"Гэрэл сүүдэр, цэг толбо","t":"Биетийн гэрэл, сүүдрийг дүрслэх","p":"11–12","d":"Бөмбөрцөг, шоо, конус, цилиндр"},{"g":5,"u":"Гэрэл сүүдэр, цэг толбо","t":"Цэг, толбоор чимэглэн зурах","p":"13–14","d":"Байгалийн зураг дээр нэмэлт зураглал"},{"g":5,"u":"Зохиомж","t":"Задгай зохиомжийн аргаар зурах","p":"15–16","d":"Олон үйл явдалтай сэдэвт зураг"},{"g":5,"u":"Зохиомж","t":"Давтамж үүсгэн зурж дүрслэх","p":"17–18","d":"Тэгш хэмтэй дүрсээр давтамж"},{"g":5,"u":"Зохиомж","t":"Өнцөглөсөн зохиомжийн аргаар зурах","p":"19–20","d":"Таван хошуу малаас сонгон зурах"},{"g":5,"u":"Орон зай, алслалт","t":"Юмсын хол, ойр байршлыг хүйтэн, дулаан өнгөөр ялган дүрслэх","p":"21","d":"Зам дээр машин, гэрлийн шон"},{"g":5,"u":"Орон зай, алслалт","t":"Энгийн аргаар алслалттай зурах","p":"22–23","d":"Сонирхсон сэдвээр алслалттай зураг"},{"g":5,"u":"Хүн дүрслэх","t":"Хүний толгой, нүүрний хэсгийг зурах","p":"24–25","d":"Хосоороо хөрөг; шог зураг"},{"g":5,"u":"Хүн дүрслэх","t":"Араг зураг ашиглан хүн зурах","p":"26–27","d":"Алхаж, гүйж яваа хүн; тамирчин"},{"g":5,"u":"Урлаг таних, хээ, монгол зураг","t":"Гадаадын зураачдын уран бүтээлтэй танилцах","p":"28–29","d":"Хокусай, Утамаро, Пикассо, Ци-байши"},{"g":5,"u":"Урлаг таних, хээ, монгол зураг","t":"Геометрийн дүрсийн хээ угалз зурах","p":"30–31","d":"Алхан хээ; туузан цаасаар хээ"},{"g":5,"u":"Урлаг таних, хээ, монгол зураг","t":"Монгол зургийн аргаар чимэглэл хийх","p":"32–33","d":"Номын хавчуурга, тээвэр чимэглэх"},{"g":5,"u":"Урлаг таних, хээ, монгол зураг","t":"Түйхий ба их дагнаасыг харьцуулах","p":"34–35","d":"Дагнаасаар зураг турших"},{"g":5,"u":"Урлаг таних, хээ, монгол зураг","t":"Монгол зургийг орон зайтай зурах","p":"36–37","d":"Үүлэн хээ"},{"g":5,"u":"Цаас ба биетийн загварчлал","t":"Цаас дахин боловсруулах аргатай танилцах","p":"38–39","d":"Үгийн сүлжээ"},{"g":5,"u":"Цаас ба биетийн загварчлал","t":"Цаасаар чимэглэлийн бүтээл хийх","p":"40–41","d":"Хуйлмал чимэглэл, шувуу"},{"g":5,"u":"Цаас ба биетийн загварчлал","t":"Цилиндр, конус бүтээх, загварчлах","p":"42–43","d":"Цаасан малгай"},{"g":5,"u":"Цаас ба биетийн загварчлал","t":"Биетийн хэлбэрийг загварчлах","p":"44","d":"Машины загвар дахь биет"},{"g":5,"u":"Цаас ба биетийн загварчлал","t":"Биетийг загварчлах","p":"45–46","d":"Аяга зурах; Кендама"},{"g":5,"u":"Бүрдэл хэсэг ба техникийн загвар","t":"Эд юмсын бүрдэл хэсгийг өөрчилж загварчлах","p":"47","d":"Аяганы шинэ загвар"},{"g":5,"u":"Бүрдэл хэсэг ба техникийн загвар","t":"Эд юмсын бүрдэл хэсэг","p":"48","d":"3–5 хувилбар загвар"},{"g":5,"u":"Бүрдэл хэсэг ба техникийн загвар","t":"Хатуу цаасаар бүтээл хийх","p":"49–50","d":"Тэмдэглэлийн дэвтэр; оцон шувуу"},{"g":5,"u":"Бүрдэл хэсэг ба техникийн загвар","t":"Техникийн загвар зохион бүтээх","p":"51–52","d":"Автомашины загвар"},{"g":5,"u":"Байгалийн ба хаягдал материал","t":"Байгалийн материалаар бүтээл хийх","p":"53","d":"Чулуун амьтан"},{"g":5,"u":"Байгалийн ба хаягдал материал","t":"Боргоцойгоор амьтан хийх","p":"54","d":"Зараа, оцон шувуу"},{"g":5,"u":"Байгалийн ба хаягдал материал","t":"Цаасан зуурмагаар бүтээл хийх","p":"55–56","d":"Аяга, шуумал"},{"g":5,"u":"Байгалийн ба хаягдал материал","t":"Хаягдал материал ашиглан бүтээл хийх","p":"57–58","d":"Малгай, шар шувуу"},{"g":5,"u":"Байгалийн ба хаягдал материал","t":"Хөлөгт тоглоом хийх","p":"59–60","d":"Даам"},{"g":5,"u":"Оёдол, гар урлал","t":"Энгийн гар оёдлоор оёж сурах","p":"61–62","d":"Хувцсанд гогцоо хадах"},{"g":5,"u":"Оёдол, гар урлал","t":"Даавуун уут хийх","p":"63–64","d":"Эсгүүр, оёх, уяа, чимэглэх"},{"g":5,"u":"Оёдол, гар урлал","t":"Товчоор бугуйвч хийх","p":"65–66","d":"Товч, сувсаар бугуйвч"},{"g":5,"u":"Хоол, мэргэжил, цахилгаан хэрэгсэл","t":"Хачиртай талх бэлтгэх","p":"67–68","d":"«Миний зохиосон хачиртай талх»"},{"g":5,"u":"Хоол, мэргэжил, цахилгаан хэрэгсэл","t":"Ажил мэргэжлийн тухай мэдэх","p":"69","d":"Сургууль дээрх ажил мэргэжил"},{"g":5,"u":"Хоол, мэргэжил, цахилгаан хэрэгсэл","t":"Энгийн цахилгаан хэрэгслүүдийг мэдэх","p":"70–71","d":"Зай байрлуулах; оньсого"}];
+const GC={1:'#e4202a',2:'#f7941d',3:'#2ba84a',4:'#1f5fbf',5:'#7b2d8e'};
+let tg=0;
+const card=t=>`<div class="task" style="--c:${GC[t.g]}"><span class="tag">${t.g}-р анги · х.${esc(t.p)}</span><h3>${esc(t.t)}</h3><p><b>Дадлага:</b> ${esc(t.d)}</p><p class="note">${esc(t.u)}</p></div>`;
+function drawT(){
+ $('#tgr').innerHTML=['Бүгд',1,2,3,4,5].map((g,i)=>`<button data-g="${i?g:0}" aria-pressed="${(i?g:0)===tg}">${i?g+'-р анги':g}</button>`).join('');
+ const q=$('#tq').value.trim().toLowerCase();
+ const L=T.filter(t=>(!tg||t.g===tg)&&(!q||(t.t+' '+t.d+' '+t.u).toLowerCase().includes(q)));
+ $('#tcount').textContent=L.length+' даалгавар';
+ $('#tasks').innerHTML=L.map(card).join('')||'<div class="empty">Олдсонгүй</div>';
+ return L;
+}
+$('#tgr').addEventListener('click',e=>{const b=e.target.closest('button');if(b){tg=+b.dataset.g;drawT()}});
+$('#tq').addEventListener('input',drawT);
+$('#trand').addEventListener('click',()=>{const L=drawT();if(L.length)$('#pickd').innerHTML=card(L[Math.floor(Math.random()*L.length)])});
+drawT();
+
+/* 11. Түлхүүр үг */
+const KW=['өнгө холих хүүхдэд','дулаан хүйтэн өнгө','монгол хээ зурах','хамар угалз зурах','цаас нугалах амьтан','баримлын шавар амьтан','бөмбөрцөг гэрэл сүүдэр зурах','хүний нүүр зурах харьцаа','морь зурах алхам','натюрморт зурах хүүхдэд','алслалттай зураг зурах','цаасан зуурмаг хийх'];
+$('#kw').innerHTML=KW.map(k=>`<button class="chip" data-k="${k}">${k}</button>`).join('');
+$('#kw').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;try{await navigator.clipboard.writeText(b.dataset.k);$('#kwmsg').textContent='Хуулагдлаа: '+b.dataset.k}catch{$('#kwmsg').textContent=b.dataset.k}});
+
+/* 8 ба 11. Энэ хувилбарт: цуглуулга нуугдана, холбоос тухайн хөтөч дээр хадгалагдана */
+let works=[],canDel=false;
+$('#wgrf').innerHTML='';
+$('#gal').innerHTML='<div class="empty">Сурагчдын бүтээлийн зураг нийтэд нээлттэй сайтад тавигдахгүй. Цуглуулгыг Claude дээрх хувилбараас ашиглана уу.</div>';
+$('#wnote').textContent='';
+{ const K='kabinet-links';let links=[];
+ try{links=JSON.parse(localStorage.getItem(K)||'[]')}catch{}
+ const save=()=>{try{localStorage.setItem(K,JSON.stringify(links))}catch{}};
+ const drawL=()=>{$('#links').innerHTML=links.map((l,i)=>`<div class="lc"><a href="${/^https:\/\//.test(l.u)?esc(l.u):'#'}" style="padding:0;color:#1e63c6"><b>${esc(l.t)}</b></a><br><span class="note" style="color:#545a6e">${l.m&&MN[l.m]?esc(MN[l.m])+' · ':''}${l.g?esc(l.g)+'-р анги · ':''}${esc(l.u).slice(0,60)}</span><br><button data-li="${i}" style="margin-top:6px;min-height:36px">Устгах</button></div>`).join('');window.__setSavedV?.(links)};
+ $('#lform').hidden=false;
+ $('#lform').insertAdjacentHTML('afterend','<p class="note">Нэмсэн холбоос зөвхөн энэ компьютерийн хөтөч дээр хадгалагдана.</p>');
+ $('#links').addEventListener('click',e=>{const b=e.target.closest('button[data-li]');if(b){links.splice(+b.dataset.li,1);save();drawL()}});
+ $('#lform').addEventListener('submit',e=>{e.preventDefault();const u=$('#lurl').value.trim();if(!/^https:\/\//.test(u)){$('#lurl').setCustomValidity('https:// -ээр эхлэх ёстой');$('#lurl').reportValidity();return}
+  links.unshift({t:$('#ltitle').value.trim(),u,g:$('#lgr').value,m:$('#lm').value});save();drawL();e.target.reset()});
+ $('#lurl').addEventListener('input',e=>e.target.setCustomValidity(''));
+ setTimeout(drawL,0);
+}
+/* ===== Хэвлэх загвар (PDF) ===== */
+const FF="Arial, 'DejaVu Sans', 'Liberation Sans', sans-serif";
+const wrap=(t,n)=>{const out=[];let l='';for(const w of String(t).split(/\s+/)){if((l+' '+w).trim().length>n&&l){out.push(l);l=w}else l=(l+' '+w).trim()}if(l)out.push(l);return out};
+const tx=(x,y,lines,s=3.6,lh=4.6,extra='')=>`<text x="${x}" y="${y}" font-size="${s}" ${/fill=/.test(extra)?'':'fill="#151826"'} ${extra}>${[].concat(lines).map((l,i)=>`<tspan x="${x}" dy="${i?lh:0}">${esc(l)}</tspan>`).join('')}</text>`;
+const A4=(title,sub,body,name=true)=>`<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="1754" viewBox="0 0 210 297" font-family="${FF}"><rect width="210" height="297" fill="#fff"/>${tx(15,19,title,7,8,'font-weight="700"')}${tx(15,26,sub,3.4,4.4,'fill="#555"')}${name?tx(15,34,'Нэр: ________________________   Анги: ______   Огноо: ____________',3.6):''}${body}${tx(15,289,'Орхонтуул ЕБС · Бага ангийн дүрслэх урлагийн кабинет',2.8,3,'fill="#888"')}</svg>`;
+const box=(x,y,w,h,extra='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="none" stroke="#151826" stroke-width=".4" ${extra}/>`;
+let jsp;
+const loadPdf=()=>jsp||(jsp=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js';s.onload=()=>ok(window.jspdf.jsPDF);s.onerror=no;document.head.appendChild(s)}));
+const svgImg=async svg=>{const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await img.decode();const c=document.createElement('canvas');c.width=1240;c.height=1754;const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,1240,1754);g.drawImage(img,0,0,1240,1754);return c.toDataURL('image/jpeg',.92)};
+let dl=null;
+async function makePdf(pages,fname,msgEl){
+ if(!dl){msgEl.textContent='Файл татах боломжгүй байна.';return}
+ msgEl.textContent='Бэлтгэж байна…';
+ try{const J=await loadPdf();const pdf=new J({unit:'mm',format:'a4'});
+  for(let i=0;i<pages.length;i++){if(i)pdf.addPage();pdf.addImage(await svgImg(pages[i]),'JPEG',0,0,210,297)}
+  await dl.save({filename:fname,data:pdf.output('blob')});msgEl.textContent='Татагдлаа: '+fname}
+ catch(e){msgEl.textContent=e?.code==='declined'?'Цуцаллаа.':'Татаж чадсангүй'+(e?.message?': '+e.message:'')}
+}
+const TP={};
+TP.wheel=()=>{let s='';const cx=105,cy=118,R=72,r=30;
+ for(let i=0;i<12;i++){const a0=(i*30-105)*Math.PI/180,a1=((i+1)*30-105)*Math.PI/180,p=(rr,a)=>`${cx+rr*Math.cos(a)} ${cy+rr*Math.sin(a)}`;
+  s+=`<path d="M${p(R,a0)}A${R} ${R} 0 0 1 ${p(R,a1)}L${p(r,a1)}A${r} ${r} 0 0 0 ${p(r,a0)}Z" fill="none" stroke="#151826" stroke-width=".5"/>`;
+  const t=W[i][2],am=(i*30-90)*Math.PI/180;if(t<3)s+=`<text x="${cx+52*Math.cos(am)}" y="${cy+52*Math.sin(am)+1.5}" font-size="4.5" text-anchor="middle" fill="#999">${t===1?'Ү':'ҮҮ'}</text>`}
+ s+=tx(15,204,['Ү — үндсэн өнгө (шар, улаан, хөх). ҮҮ — үүсмэл өнгө. Үлдсэн нүдийг хажуугийн хоёр өнгөө хольж будна.','Холих туршилт: тойргийг будаж, гарсан өнгийг бичнэ.'],3.4);
+ [[214,'шар','хөх'],[240,'улаан','шар'],[266,'улаан','хөх']].forEach(([y,a,b])=>{s+=`<circle cx="40" cy="${y+8}" r="8" fill="none" stroke="#151826" stroke-width=".5"/><text x="54" y="${y+10}" font-size="6">+</text><circle cx="72" cy="${y+8}" r="8" fill="none" stroke="#151826" stroke-width=".5"/><text x="86" y="${y+10}" font-size="6">=</text><circle cx="104" cy="${y+8}" r="8" fill="none" stroke="#151826" stroke-width=".5"/>`+tx(30,y+21,a,2.8)+tx(64,y+21,b,2.8)+tx(118,y+10,'______________',3.6)});
+ return [A4('Өнгөний хүрд','2–4 дүгээр анги · Гуашаар будах ажлын хуудас',s)]};
+TP.table=()=>{let s=tx(15,46,'1. Цагаан нэмж цайруулах (0–4 дусал цагаан)',4,5,'font-weight="700"');
+ ['Улаан','Шар','Хөх'].forEach((c,i)=>{s+=tx(15,60+i*18,c,3.4);for(let k=0;k<5;k++)s+=box(40+k*31,52+i*18,29,13)+tx(53+k*31,69+i*18,String(k),2.6,3,'fill="#999"')});
+ s+=tx(15,118,'2. Дагнаас: нэг өнгийг гурван зурвасаар (хүнд → хөнгөн)',4,5,'font-weight="700"');
+ [0,1].forEach(i=>{for(let k=0;k<3;k++)s+=box(40+k*45,124+i*18,43,13)});
+ s+=tx(15,166,'3. Монгол өнгөний нэршил — нэрийн дагуу будна',4,5,'font-weight="700"');
+ ['Шунх','Хонд','Шар','Ногоон','Арам','Тэн','Энгэсэг','Цагаан (эх)','Хүү өнгө','Зарц өнгө'].forEach((n,i)=>{const x=15+(i%5)*37,y=172+Math.floor(i/5)*42;s+=box(x,y,34,28)+tx(x,y+33,n,3.2)});
+ return [A4('Өнгөний хүснэгт','3–5 дугаар анги · Өнгө холих, дагнаас, монгол өнгө',s)]};
+const tab=(x1,y1,x2,y2,nx,ny)=>{const L=Math.hypot(x2-x1,y2-y1),tx_=(x2-x1)/L,ty=(y2-y1)/L,d=6;return `<path d="M${x1} ${y1} L${x1+nx*d+tx_*d} ${y1+ny*d+ty*d} L${x2+nx*d-tx_*d} ${y2+ny*d-ty*d} L${x2} ${y2}" fill="#f2f2f2" stroke="#151826" stroke-width=".4"/>`};
+TP.nets=()=>{const s0=38,x0=20,y0=60;let a='';const sq=[[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]];
+ const X=c=>x0+c*s0,Y=r=>y0+r*s0;
+ a+=tab(X(1),Y(0),X(1),Y(1),-1,0)+tab(X(2),Y(0),X(2),Y(1),1,0)+tab(X(1),Y(2),X(1),Y(3),-1,0)+tab(X(2),Y(2),X(2),Y(3),1,0)+tab(X(3),Y(1),X(4),Y(1),0,-1)+tab(X(3),Y(2),X(4),Y(2),0,1)+tab(X(1),Y(0),X(2),Y(0),0,-1);
+ a+=sq.map(([c,r])=>`<rect x="${X(c)}" y="${Y(r)}" width="${s0}" height="${s0}" fill="#fff" stroke="#151826" stroke-width=".6" stroke-dasharray="2 1.2"/>`).join('');
+ a+=`<path d="M${X(1)} ${Y(0)}H${X(2)}V${Y(1)}H${X(4)}V${Y(2)}H${X(2)}V${Y(3)}H${X(1)}V${Y(2)}H${X(0)}V${Y(1)}H${X(1)}Z" fill="none" stroke="#151826" stroke-width=".8"/>`;
+ a+=tx(15,190,['Хэрхэн хийх:','1. Зузаан хүрээг дагуулж, наах хэсгийн (саарал) хамт хайчилна.','2. Тасархай шугамаар нугална.','3. Саарал хэсэгт цавуу түрхэж шоо угсарна.','4. Шоогоо будаж, амьтан, байшин болгон чимэглэж болно (4-р анги, х.42–44).'],3.6,5.5);
+ let b='';const cw=113,ch=60;
+ b+=`<rect x="20" y="48" width="${cw}" height="${ch}" fill="#fff" stroke="#151826" stroke-width=".8"/>`+tab(20+cw,48,20+cw,48+ch,1,0)+tx(22,46,'Цилиндрийн их бие (6 см өндөр, 3.6 см радиус)',3);
+ [[45,140],[100,140]].forEach(([x,y])=>{b+=`<circle cx="${x}" cy="${y}" r="22" fill="#f2f2f2" stroke="#151826" stroke-width=".4" stroke-dasharray="1.5 1"/><circle cx="${x}" cy="${y}" r="18" fill="#fff" stroke="#151826" stroke-width=".8"/>`});
+ b+=tx(22,168,'Дээд, доод таг — саарал хэсгийг шүд болгон хайчилж нугална',3);
+ const cx=150,cy=180,l=50,ang=144,a1=(90-ang/2)*Math.PI/180,a2=(90+ang/2)*Math.PI/180;
+ const P=a=>`${cx+l*Math.cos(a)} ${cy+l*Math.sin(a)}`;
+ b+=`<path d="M${cx} ${cy} L${P(a1)} A${l} ${l} 0 0 1 ${P(a2)} Z" fill="#fff" stroke="#151826" stroke-width=".8"/>`+tab(cx,cy,cx+l*Math.cos(a1),cy+l*Math.sin(a1),Math.sin(a1),-Math.cos(a1));
+ b+=`<circle cx="150" cy="258" r="20" fill="#fff" stroke="#151826" stroke-width=".8"/>`+tx(118,176,'Конусын хажуу',3)+tx(15,250,['Конус: хажуу хэсгийг хайчилж,','саарал хэсгээр нь нийлүүлж наана.','Суурийг (тойрог) доор нь наана.','5-р анги, х.42–43'],3.4,4.8);
+ let c='';const L=[['Шоо',`<polygon points="20,25 55,25 55,60 20,60" fill="none" stroke="#151826" stroke-width=".6"/><polyline points="20,25 32,15 67,15 67,50 55,60" fill="none" stroke="#151826" stroke-width=".6"/><line x1="55" y1="25" x2="67" y2="15" stroke="#151826" stroke-width=".6"/>`],['Бөмбөрцөг','<circle cx="42" cy="40" r="24" fill="none" stroke="#151826" stroke-width=".6"/>'],['Цилиндр','<ellipse cx="42" cy="20" rx="20" ry="6" fill="none" stroke="#151826" stroke-width=".6"/><path d="M22 20 V60 A20 6 0 0 0 62 60 V20" fill="none" stroke="#151826" stroke-width=".6"/>'],['Конус','<path d="M42 12 L64 60 A22 6 0 0 1 20 60 Z" fill="none" stroke="#151826" stroke-width=".6"/>']];
+ L.forEach(([n,g],i)=>{const x=15+(i%2)*92,y=50+Math.floor(i/2)*105;c+=box(x,y,88,95)+`<g transform="translate(${x+2} ${y+8})">${g}</g>`+tx(x+3,y+90,n,4,5,'font-weight="700"')});
+ c+=`<path d="M190 42 L178 54 M190 42 L184 42 M190 42 L190 48" stroke="#e4202a" stroke-width="1"/>`+tx(160,40,'гэрэл',3.4,4,'fill="#e4202a"');
+ c+=tx(15,268,'Гэрэл баруун дээд талаас тусна. Цэглэх аргаар гэрэл, хагас сүүдэр, сүүдэр, унах сүүдрийг будна (5-р анги, х.12).',3.2);
+ return [A4('Шооны дэлгээс','4–5 дугаар анги · Хайчилж, нугалж, наах загвар',a),A4('Цилиндр, конусын дэлгээс','5 дугаар анги · Хайчилж угсрах загвар',b),A4('Гэрэл сүүдэр будах хуудас','5 дугаар анги · Геометр биет',c)]};
+TP.still=()=>{const g=`<g transform="translate(15 45) scale(.375)" fill="none" stroke="#151826" stroke-width="2.2"><path d="M0 210 H480"/><path d="M30 230 C90 200 150 250 220 226 C280 206 340 250 430 222 L470 340 H10Z"/><path d="M80 250 C120 280 110 310 90 340 M250 240 C270 280 300 300 290 340"/><path d="M200 120 C196 100 214 92 214 80 H262 C262 92 280 100 276 120 C300 150 300 220 280 244 H196 C176 220 176 150 200 120Z"/><rect x="210" y="70" width="56" height="12" rx="6"/><circle cx="140" cy="248" r="30"/><path d="M140 220 V208"/><path d="M348 192 C336 206 344 222 334 236 C320 256 330 276 352 276 C376 276 384 256 370 236 C360 222 366 204 352 192Z"/><path d="M350 192 L356 178"/></g>`;
+ return [A4('Натюрморт','2–5 дугаар анги · Будах эсвэл гэрэл сүүдэр нэмэх хуудас',g+box(15,45,180,128)+tx(15,185,['Даалгавар:','2–3-р анги: биет бүрийг өөрийн өнгөөр будна. Гол биетийг тод өнгөөр ялгана.','4-р анги: эсрэг өнгөөр гол биетийг тодруулна.','5-р анги: гэрэл зүүн талаас тусна. Сүүдэр ба унах сүүдрийг харандаагаар нэмнэ.'],3.6,6)+box(15,215,180,62)+tx(18,221,'Ширээн дээрх натюрмортыг өөрөө зурах хэсэг',3,4,'fill="#888"'))]};
+TP.hee=()=>{const pages=[];for(let p=0;p<H.length;p+=3){let s='';H.slice(p,p+3).forEach((h,j)=>{const y0=44+j*80,sc=.4,bh=h[3]*sc,n=Math.floor(450/h[2]);
+  const rep=(st)=>`<g transform="translate(15 Y) scale(${sc})">`+Array.from({length:n},(_,k)=>`<path transform="translate(${k*h[2]+(h[6]||0)} ${h[6]||0})" d="${h[4]}" fill="none" ${st}/>`).join('')+'</g>';
+  s+=tx(15,y0,h[0]+' — '+h[1],4.2,5,'font-weight="700"')+tx(110,y0,h[5].slice(0,60),2.8,3,'fill="#666"');
+  s+=rep('stroke="#151826" stroke-width="3.5"').replace('Y',y0+3)+rep('stroke="#bbbbbb" stroke-width="3" stroke-dasharray="5 4"').replace('Y',y0+6+bh);
+  const gy=y0+9+bh*2;let gl='';for(let x=0;x<=180;x+=5)gl+=`<line x1="${15+x}" y1="${gy}" x2="${15+x}" y2="${gy+bh}" stroke="#ddd" stroke-width=".25"/>`;for(let y=0;y<=bh+.01;y+=bh/Math.round(bh/5))gl+=`<line x1="15" y1="${gy+y}" x2="195" y2="${gy+y}" stroke="#ddd" stroke-width=".25"/>`;s+=gl});
+ pages.push(A4('Монгол хээ угалз — дагуулан зурах','1–5 дугаар анги · 1-р мөр: жишээ · 2-р мөр: дагуулан зурах · 3-р мөр: өөрөө зурах',s))}return pages};
+TP.read=()=>{const q=['Зураачийн нэр, зургийн нэр','Гол дүр: хэн, юу хийж байна?','Туслах дүр, байгаль орчин','Улирал, өдрийн цаг','Өнгө зохицол: ямар өнгө давамгайлсан бэ?','Бэлгэдэл: дүрс, өнгө юуг илэрхийлж байна?','Монгол ахуй, хувцас, эд зүйлс','Миний сэтгэгдэл'];let s='';
+ q.forEach((t,i)=>{const y=46+i*22;s+=tx(15,y,(i+1)+'. '+t,3.8,5,'font-weight="700"')+`<line x1="15" y1="${y+8}" x2="195" y2="${y+8}" stroke="#999" stroke-width=".3"/><line x1="15" y1="${y+16}" x2="195" y2="${y+16}" stroke="#999" stroke-width=".3"/>`});
+ return [A4('Уран зураг унших ажлын хуудас','3–4 дүгээр анги · Монгол зураачдын бүтээл',s+box(15,226,180,54)+tx(18,232,'Зургийн таалагдсан хэсгийг зурах',3,4,'fill="#888"'))]};
+const kartSvg=k=>{let s='';const cols=3,cw=60,chh=60;
+ k.s.forEach((st,i)=>{const done=i===k.s.length-1&&st[0]==='Будах';const x=15+(i%cols)*cw,y=42+Math.floor(i/cols)*chh;
+  let body=k.s.slice(0,i+1).map((q,j)=>{let f=q[1].replace(/class="dash"/g,'stroke-dasharray="4 4" stroke="#999"');if(!done)f=f.replace(/fill="#[0-9a-fA-F]{3,6}"/g,'fill="none"');return `<g ${j===i&&!done?'stroke="#e4202a" stroke-width="3"':''}>${f}</g>`}).join('');
+  s+=box(x,y,56,48)+`<g transform="translate(${x+6} ${y+2}) scale(.44)" fill="none" stroke="#151826" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${body}</g>`+tx(x+1,y+53,(i+1)+'. '+st[0],3,4,'font-weight="700"')});
+ const yy=42+Math.ceil(k.s.length/cols)*chh+4;s+=box(15,yy,85,Math.min(85,276-yy))+box(110,yy,85,Math.min(85,276-yy))+tx(17,yy+5,'Өөрөө зурах',3,4,'fill="#888"');
+ return A4('Алхамт карт: '+k.n,k.g+' · Улаан шугам — тухайн алхамд нэмэгдэх хэсэг',s)};
+TP.kart=()=>[kartSvg(K[kk])];TP.kartAll=()=>K.map(kartSvg);
+TP.labels=()=>{let s='';for(let i=0;i<8;i++){const x=15+(i%2)*92,y=40+Math.floor(i/2)*62;s+=box(x,y,88,57,'rx="3"')+tx(x+4,y+9,'Бүтээлийн нэр:',3.6,0,'font-weight="700"')+['Сурагч:','Анги:','Материал, арга:','Огноо:'].map((t,k)=>tx(x+4,y+21+k*9,t+' ______________________',3.2)).join('')}return [A4('Үзэсгэлэнгийн шошго','Хайчилж бүтээлийн доор наана',s,false)]};
+TP.rub=()=>R.map((rr,ri)=>{const cw=[28,34,34,34,34,16],xs=cw.reduce((a,w,i)=>(a.push((a[i-1]??15)+(i?cw[i-1]:0)),a),[]);let y=44,s='';
+ const head=['Шалгуур',...RL.map(l=>l),'Оноо'];const hl=head.map((h,i)=>wrap(h,Math.floor(cw[i]/1.6)));const hh=Math.max(...hl.map(l=>l.length))*3.6+4;
+ head.forEach((h,i)=>{s+=`<rect x="${xs[i]}" y="${y}" width="${cw[i]}" height="${hh}" fill="#e7effc" stroke="#151826" stroke-width=".3"/>`+tx(xs[i]+1.5,y+4.5,hl[i],2.8,3.6,'font-weight="700"')});y+=hh;
+ rr.forEach(r=>{const cells=[r[0],r[1],r[2],r[3],r[4],''];const ls=cells.map((c,i)=>wrap(c,Math.floor(cw[i]/1.55)));const h=Math.max(...ls.map(l=>l.length))*3.6+5;
+  cells.forEach((c,i)=>{s+=`<rect x="${xs[i]}" y="${y}" width="${cw[i]}" height="${h}" fill="none" stroke="#151826" stroke-width=".3"/>`+tx(xs[i]+1.5,y+4.5,ls[i],2.8,3.6,i?'':'font-weight="700"')});y+=h});
+ s+=tx(15,y+10,['Нийт оноо: _______ / 24','21–24: давсан · 15–20: хангасан · 9–14: хөгжиж буй · 6–8: дэмжлэг хэрэгтэй'],3.6,6);
+ return A4('Үнэлгээний рубрик: '+(ri?'Технологи, бүтээл':'Зураг, дүрслэл'),'1–5 дугаар анги · Түвшинг дугуйлж, оноог бичнэ',s)});
+TP.tasks=()=>{const L=drawT().slice(0,60),pages=[];for(let p=0;p<L.length;p+=10){let s='';L.slice(p,p+10).forEach((t,i)=>{const x=15+(i%2)*92,y=42+Math.floor(i/2)*48;s+=box(x,y,88,44,'rx="3"')+tx(x+3,y+6,t.g+'-р анги · х.'+t.p,2.8,3,'fill="#1e63c6" font-weight="700"')+tx(x+3,y+12,wrap(t.t,40).slice(0,2),3.4,4,'font-weight="700"')+tx(x+3,y+22,wrap('Дадлага: '+t.d,48).slice(0,3),3,3.8)+tx(x+3,y+40,wrap(t.u,52)[0],2.5,3,'fill="#777"')});
+ pages.push(A4('Даалгаврын карт','Хайчилж сурагчдад тараана',s,false))}return pages.length?pages:[A4('Даалгаврын карт','Шүүлтэд тохирох даалгавар алга','',false)]};
+
+/* ===== Материал бүрийн хэрэгсэл: PDF, видео, 3D ===== */
+const yt=q=>`<a href="https://www.youtube.com/results?search_query=${encodeURIComponent(q)}">YouTube: ${esc(q)}</a>`;
+const MT={
+ ongo:{pdf:[['Хүрд будах хуудас',TP.wheel,'ongonii-hurd.pdf']],v:['өнгө холих хүүхдэд','color wheel for kids']},
+ husnegt:{pdf:[['Өнгөний хүснэгт',TP.table,'ongonii-husnegt.pdf']],v:['дагнаас будах','tints and shades for kids']},
+ biet:{pdf:[['Шоо, цилиндр, конусын дэлгээс + сүүдрийн хуудас',TP.nets,'geometr-biet-delgees.pdf']],v:['геометр биет гэрэл сүүдэр зурах','how to shade a sphere for kids'],d3:'cube'},
+ natyurmort:{pdf:[['Натюрморт будах хуудас',TP.still,'natyurmort.pdf']],v:['натюрморт зурах хүүхдэд','still life drawing for kids'],d3:'still'},
+ hee:{pdf:[['Хээ дагуулан зурах (3 нүүр)',TP.hee,'mongol-hee.pdf']],v:['монгол хээ угалз зурах','алхан хээ зурах']},
+ zuraach:{pdf:[['Уран зураг унших хуудас',TP.read,'uran-zurag-unshih.pdf']],v:['Б.Шарав Монголын нэг өдөр','монгол зураг урлаг']},
+ kart:{pdf:[['Сонгосон карт',TP.kart,'alhamt-kart.pdf'],['Бүх 6 карт',TP.kartAll,'alhamt-kart-buh.pdf']],v:['эрвээхэй зурах алхам хүүхдэд','how to draw a horse for kids']},
+ tsomog:{pdf:[['Үзэсгэлэнгийн шошго',TP.labels,'uzesgelengiin-shoshgo.pdf']],v:['хүүхдийн зургийн үзэсгэлэн санаа']},
+ rubrik:{pdf:[['Рубрик (2 төрөл)',TP.rub,'rubrik.pdf']],v:['дүрслэх урлаг рубрик үнэлгээ']},
+ daalgavar:{pdf:[['Шүүсэн даалгаврын карт',TP.tasks,'daalgavar.pdf']],v:['цаас нугалах амьтан хүүхдэд','баримлын шавраар амьтан хийх']},
+};
+const MN={ongo:'Өнгөний хүрд',husnegt:'Өнгөний хүснэгт',biet:'Геометр биет',natyurmort:'Натюрморт',hee:'Хээ угалз',zuraach:'Зураачид',kart:'Алхамт карт',tsomog:'Шилдэг бүтээл',rubrik:'Рубрик',daalgavar:'Даалгаврын сан'};
+let savedV=[];
+function drawTools(){for(const el of document.querySelectorAll('.tools')){const k=el.dataset.m,m=MT[k];
+ const sv=savedV.filter(l=>l.m===k).map(l=>`<a href="${/^https:\/\//.test(l.u)?esc(l.u):'#'}">${esc(l.t)}</a>`).join('');
+ el.innerHTML=`<b>Хэвлэх:</b>${m.pdf.map((p,i)=>`<button class="pdf" data-p="${i}">${p[0]} (PDF)</button>`).join('')}${m.d3?`<a class="v3" href="#d3" data-model="${m.d3}">3D загвар</a>`:''}<b style="margin-left:6px">Видео:</b>${m.v.map(yt).join('')}<a href="https://www.medle.mn">medle.mn · Цахим аялал</a>${sv?`<span class="sv row">${sv}</span>`:''}<span class="msg"></span>`}}
+document.addEventListener('click',e=>{const b=e.target.closest('.tools .pdf');if(b){const el=b.closest('.tools'),p=MT[el.dataset.m].pdf[+b.dataset.p];makePdf(p[1](),p[2],el.querySelector('.msg'));return}
+ const a=e.target.closest('a[data-model]');if(a)setModel(a.dataset.model)});
+drawTools();
+dl={save:async({filename,data})=>{const b=data instanceof Blob?data:new Blob([data]);const u=URL.createObjectURL(b);const a=document.createElement('a');a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),4000);return{status:'saved'}}};
+window.__setSavedV=v=>{savedV=v;drawTools()};
+
+/* ===== 3D ===== */
+const MODELS=[['cube','Шоо'],['box','Параллелепипед'],['sphere','Бөмбөрцөг'],['cyl','Цилиндр'],['cone','Конус'],['pyr','Пирамид'],['still','Натюрморт'],['ger','Монгол гэр']];
+let cur='cube',three=null;
+$('#d3m').innerHTML=MODELS.map(m=>`<button data-k="${m[0]}" aria-pressed="${m[0]===cur}">${m[1]}</button>`).join('');
+function setModel(k){cur=k;for(const b of $('#d3m').children)b.setAttribute('aria-pressed',b.dataset.k===k);if(three)three.build()}
+$('#d3m').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setModel(b.dataset.k)});
+const loadThree=()=>new Promise((ok,no)=>{if(window.THREE)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+function init3d(){
+ const T3=window.THREE,host=$('#d3c');$('#d3ld').remove();
+ const rd=new T3.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});rd.setPixelRatio(Math.min(devicePixelRatio,2));rd.shadowMap.enabled=true;rd.shadowMap.type=T3.PCFSoftShadowMap;host.appendChild(rd.domElement);
+ const sc=new T3.Scene();sc.background=new T3.Color('#e9edf5');
+ const cam=new T3.PerspectiveCamera(40,4/3,.1,100);let dist=9,rx=.45,ry=-.6;
+ sc.add(new T3.HemisphereLight(0xffffff,0x8899aa,.45));
+ const L=new T3.DirectionalLight(0xffffff,1.05);L.castShadow=true;L.shadow.mapSize.set(2048,2048);Object.assign(L.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:.5,far:40});L.shadow.camera.updateProjectionMatrix();L.shadow.bias=-.0005;sc.add(L);
+ const floor=new T3.Mesh(new T3.PlaneGeometry(30,30),new T3.MeshStandardMaterial({color:0xe2cfa6,roughness:1}));floor.rotation.x=-Math.PI/2;floor.receiveShadow=true;sc.add(floor);
+ const grp=new T3.Group();sc.add(grp);
+ const mat=(c,o={})=>new T3.MeshStandardMaterial({color:c,roughness:.55,metalness:0,...o});
+ const lathe=(pts,c)=>new T3.Mesh(new T3.LatheGeometry(pts.map(p=>new T3.Vector2(p[0],p[1])),64),mat(c,{side:T3.DoubleSide}));
+ const B={
+  cube:()=>{const m=new T3.Mesh(new T3.BoxGeometry(2,2,2),mat(0xe9b949));m.position.y=1;return[m]},
+  box:()=>{const m=new T3.Mesh(new T3.BoxGeometry(3.2,1.5,1.6),mat(0x5aa9e6));m.position.y=.75;return[m]},
+  sphere:()=>{const m=new T3.Mesh(new T3.SphereGeometry(1.3,64,48),mat(0xe4505a));m.position.y=1.3;return[m]},
+  cyl:()=>{const m=new T3.Mesh(new T3.CylinderGeometry(1.1,1.1,2.4,64),mat(0x4fb46a));m.position.y=1.2;return[m]},
+  cone:()=>{const m=new T3.Mesh(new T3.ConeGeometry(1.25,2.7,64),mat(0x3f7de0));m.position.y=1.35;return[m]},
+  pyr:()=>{const m=new T3.Mesh(new T3.ConeGeometry(1.6,2.3,4),mat(0xf7941d));m.position.y=1.15;m.rotation.y=Math.PI/4;return[m]},
+  still:()=>{const jug=lathe([[0,0],[.75,0],[.95,.4],[1,1.1],[.85,1.7],[.55,2],[.5,2.3],[.62,2.45],[.55,2.5]],0xd96b2b);jug.position.set(0,.1,-.3);
+   const ap=new T3.Mesh(new T3.SphereGeometry(.55,48,32),mat(0xd4232c));ap.scale.y=.9;ap.position.set(-1.5,.6,.7);
+   const st=new T3.Mesh(new T3.CylinderGeometry(.03,.03,.25),mat(0x5b3a1a));st.position.set(-1.5,1.18,.7);
+   const pr=lathe([[0,0],[.35,.05],[.5,.3],[.45,.6],[.25,.9],[.2,1.15],[0,1.25]],0xc6c22b);pr.position.set(1.4,.1,.6);
+   const g=new T3.PlaneGeometry(6,3.5,60,30);const p=g.attributes.position;for(let i=0;i<p.count;i++){const x=p.getX(i),y=p.getY(i);p.setZ(i,.05*Math.sin(x*2.3)+.03*Math.cos(y*3.1+x))}g.computeVertexNormals();
+   const cl=new T3.Mesh(g,mat(0x3d72c4,{side:T3.DoubleSide}));cl.rotation.x=-Math.PI/2;cl.position.y=.12;cl.receiveShadow=true;return[cl,jug,ap,st,pr]},
+  ger:()=>{const w=new T3.Mesh(new T3.CylinderGeometry(1.8,1.8,1.25,64),mat(0xf7f4ea));w.position.y=.62;
+   const r=new T3.Mesh(new T3.ConeGeometry(1.95,.85,64),mat(0xffffff));r.position.y=1.67;
+   const t=new T3.Mesh(new T3.CylinderGeometry(.32,.32,.12,32),mat(0xd96b2b));t.position.y=2.1;
+   const d=new T3.Mesh(new T3.BoxGeometry(.7,.95,.12),mat(0xe4202a));d.position.set(0,.48,1.76);
+   const bands=[.35,.95].map(y=>{const b=new T3.Mesh(new T3.TorusGeometry(1.81,.035,8,96),mat(0x1f3f99));b.rotation.x=Math.PI/2;b.position.y=y;return b});return[w,r,t,d,...bands]},
+ };
+ let wire=false,spin=false;
+ const build=()=>{grp.clear();for(const m of B[cur]()){m.castShadow=true;if(m.material)m.material.wireframe=wire;grp.add(m)}draw()};
+ const light=()=>{const a=$('#d3a').value*Math.PI/180,h=$('#d3h').value*Math.PI/180;L.position.set(10*Math.cos(h)*Math.cos(a),10*Math.sin(h),10*Math.cos(h)*Math.sin(a))};
+ const draw=()=>{light();cam.position.set(dist*Math.cos(rx)*Math.sin(ry),dist*Math.sin(rx)+1,dist*Math.cos(rx)*Math.cos(ry));cam.lookAt(0,1,0);rd.render(sc,cam)};
+ const size=()=>{const w=host.clientWidth,h=host.clientHeight;if(!w)return;rd.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();draw()};
+ const ro=new ResizeObserver(size);ro.observe(host);
+ let drag=null;host.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];host.setPointerCapture(e.pointerId)});
+ host.addEventListener('pointermove',e=>{if(!drag)return;ry-=(e.clientX-drag[0])*.008;rx=Math.max(.05,Math.min(1.4,rx+(e.clientY-drag[1])*.006));drag=[e.clientX,e.clientY];draw()});
+ host.addEventListener('pointerup',()=>drag=null);
+ host.addEventListener('wheel',e=>{e.preventDefault();dist=Math.max(5,Math.min(16,dist+e.deltaY*.01));draw()},{passive:false});
+ $('#d3a').addEventListener('input',draw);$('#d3h').addEventListener('input',draw);
+ $('#d3w').addEventListener('click',e=>{wire=!wire;e.currentTarget.setAttribute('aria-pressed',wire);build()});
+ const loop=()=>{if(!spin)return;ry+=.008;draw();requestAnimationFrame(loop)};
+ $('#d3r').addEventListener('click',e=>{spin=!spin;e.currentTarget.setAttribute('aria-pressed',spin);if(spin)loop()});
+ const name=()=>MODELS.find(m=>m[0]===cur)[1];
+ $('#d3png').addEventListener('click',()=>{draw();rd.domElement.toBlob(async b=>{if(!dl){$('#d3msg').textContent='Энэ харагдацад файл татах боломжгүй.';return}try{await dl.save({filename:'3d-'+cur+'.png',data:b});$('#d3msg').textContent='Татагдлаа.'}catch(e){$('#d3msg').textContent=e?.code==='declined'?'Цуцаллаа.':'Татаж чадсангүй.'}},'image/png')});
+ $('#d3stl').addEventListener('click',async()=>{if(!dl){$('#d3msg').textContent='Энэ харагдацад файл татах боломжгүй.';return}
+  grp.updateMatrixWorld(true);let out='solid '+cur+'\n';const v=new T3.Vector3(),a=new T3.Vector3(),b=new T3.Vector3(),n=new T3.Vector3();
+  grp.traverse(o=>{if(!o.isMesh||o.geometry.type==='PlaneGeometry')return;const g=o.geometry.index?o.geometry.toNonIndexed():o.geometry,p=g.attributes.position;
+   for(let i=0;i<p.count;i+=3){const t=[0,1,2].map(j=>new T3.Vector3().fromBufferAttribute(p,i+j).applyMatrix4(o.matrixWorld).multiplyScalar(20));a.subVectors(t[1],t[0]);b.subVectors(t[2],t[0]);n.crossVectors(a,b).normalize();
+    out+=`facet normal ${n.x} ${-n.z} ${n.y}\nouter loop\n${t.map(q=>`vertex ${q.x.toFixed(3)} ${(-q.z).toFixed(3)} ${q.y.toFixed(3)}`).join('\n')}\nendloop\nendfacet\n`}});
+  out+='endsolid '+cur+'\n';try{await dl.save({filename:'3d-'+cur+'.stl',data:out});$('#d3msg').textContent='STL татагдлаа (мм нэгжтэй, 3D хэвлэгчийн программд нээнэ).'}catch(e){$('#d3msg').textContent=e?.code==='declined'?'Цуцаллаа.':'Татаж чадсангүй.'}});
+ three={build};build();size();
+}
+const io3=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){io3.disconnect();loadThree().then(init3d).catch(()=>{$('#d3ld').textContent='3D сан ачаалж чадсангүй.'})}},{rootMargin:'300px'});
+io3.observe($('#d3c'));
+
+}
+</script>
+</body>
+</html>
